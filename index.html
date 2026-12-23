@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="ja">
 <head>
@@ -202,7 +201,7 @@ footer{text-align:center;color:var(--muted);font-size:.8rem;margin-top:18px}
 <!-- 1. メインモード -->
 <section class="panel" id="mainPanel">
   <h2>メインモード（2からスタート）</h2>
-  <p class="sub">正解すると<strong>その数の約数の個数分</strong>のポイントを獲得！素数の場合は「素数！」ボタンで即回答できます。</p>
+  <p class="sub">正解すると<strong>正の約数の個数＋桁数</strong>のポイントを獲得！素数の場合は「素数！」ボタンで即回答できます。</p>
   <div class="progressline"><span>進行状況</span><strong id="progressText">次は 2</strong></div>
   <div class="track"><div class="fill" id="progressFill"></div></div>
   <div class="statrow">
@@ -222,7 +221,7 @@ footer{text-align:center;color:var(--muted);font-size:.8rem;margin-top:18px}
     </div>
   </details>
   <hr style="border:0;border-top:1px solid var(--line);margin:16px 0">
-  <div class="small" style="text-align:center">今回の問題（獲得予定：<strong id="mainRewardPreview">2</strong> pt）</div>
+  <div class="small" style="text-align:center">今回の問題</div>
   <div class="number" id="mainNumber">2</div>
 
   <!-- テンキー専用式表示（入力バー廃止） -->
@@ -252,9 +251,8 @@ footer{text-align:center;color:var(--muted);font-size:.8rem;margin-top:18px}
 <!-- 2. 修行モード -->
 <section class="panel hidden" id="practicePanel">
   <h2>修行モード</h2>
-  <p class="sub">2から現在進んでいる数までの範囲からランダムに出題。正解すると<strong>約数の個数分</strong>のポイントがもらえます！</p>
+  <p class="sub">2から現在進んでいる数までの範囲からランダムに出題。正解すると<strong>正の約数の個数＋桁数</strong>のポイントがもらえます！</p>
   <div class="progressline"><span>出題範囲</span><strong id="rangeText">2 ～ 2</strong></div>
-  <div class="small" style="text-align:center;margin-top:8px">獲得予定：<strong id="practiceRewardPreview">2</strong> pt</div>
   <div class="number" id="practiceNumber">2</div>
 
   <!-- テンキー専用式表示（入力バー廃止） -->
@@ -539,12 +537,14 @@ footer{text-align:center;color:var(--muted);font-size:.8rem;margin-top:18px}
     return factors(n).length === 1;
   }
 
-  function countDivisors(n) {
-    if (n <= 1) return 1;
+  function calcRewardPoints(n) {
+    const digits = String(Math.abs(n)).length;
+    if (n <= 1) return 1 + digits;
     const fs = factors(n);
     const counts = {};
     fs.forEach(p => counts[p] = (counts[p] || 0) + 1);
-    return Object.values(counts).reduce((acc, c) => acc * (c + 1), 1);
+    const divisors = Object.values(counts).reduce((acc, c) => acc * (c + 1), 1);
+    return divisors + digits;
   }
 
   function parseAnswer(s) {
@@ -664,14 +664,14 @@ footer{text-align:center;color:var(--muted);font-size:.8rem;margin-top:18px}
 
     if (asPrimeButton) {
       if (isPrimeNumber(target)) {
-        const earned = countDivisors(target);
+        const earned = calcRewardPoints(target);
         state.points += earned;
         state.next++;
         mainInputStr = '';
         saveState();
         render();
         updateDisplays();
-        feedback($('mainFeedback'), true, `🎉 大正解！ ${target} は素数です！（約数 ${earned} 個分：+${earned} pt 獲得）次は ${state.next} です。`);
+        feedback($('mainFeedback'), true, `🎉 大正解！ ${target} は素数です！（約数の個数＋桁数：+${earned} pt 獲得）次は ${state.next} です。`);
       } else {
         feedback($('mainFeedback'), false, `❌ 不正解！ ${target} は素数ではありません（合成数です）。素数の積に分解してください。`);
       }
@@ -690,14 +690,14 @@ footer{text-align:center;color:var(--muted);font-size:.8rem;margin-top:18px}
     }
 
     if (sameFactors(answer, expected)) {
-      const earned = countDivisors(target);
+      const earned = calcRewardPoints(target);
       state.points += earned;
       state.next++;
       mainInputStr = '';
       saveState();
       render();
       updateDisplays();
-      feedback($('mainFeedback'), true, `🎉 正解！ ${target} = ${formatFactors(target)}（約数 ${earned} 個分：+${earned} pt 獲得！）次は ${state.next} です。`);
+      feedback($('mainFeedback'), true, `🎉 正解！ ${target} = ${formatFactors(target)}（約数の個数＋桁数：+${earned} pt 獲得！）次は ${state.next} です。`);
     } else {
       feedback($('mainFeedback'), false, `❌ 不正解です。入力された式（${mainInputStr}）では ${target} の素因数分解になりません。`);
     }
@@ -714,7 +714,7 @@ footer{text-align:center;color:var(--muted);font-size:.8rem;margin-top:18px}
       if (isPrimeNumber(target)) {
         practiceCorrect++;
         $('practiceCorrect').textContent = practiceCorrect;
-        const earned = countDivisors(target);
+        const earned = calcRewardPoints(target);
         state.points += earned;
         saveState();
         render();
@@ -742,7 +742,7 @@ footer{text-align:center;color:var(--muted);font-size:.8rem;margin-top:18px}
     if (sameFactors(answer, expected)) {
       practiceCorrect++;
       $('practiceCorrect').textContent = practiceCorrect;
-      const earned = countDivisors(target);
+      const earned = calcRewardPoints(target);
       state.points += earned;
       saveState();
       render();
@@ -778,7 +778,7 @@ footer{text-align:center;color:var(--muted);font-size:.8rem;margin-top:18px}
     practiceInputStr = '';
     updateDisplays();
     $('practiceNumber').textContent = practiceNumber;
-    $('practiceRewardPreview').textContent = countDivisors(practiceNumber);
+    
     $('practiceFeedback').className = 'feedback';
     $('practiceFeedback').textContent = '';
     $('rangeText').textContent = `2 ～ ${max}`;
@@ -1034,7 +1034,7 @@ footer{text-align:center;color:var(--muted);font-size:.8rem;margin-top:18px}
     $('pull10Btn').disabled = state.points < 90;
 
     $('mainNumber').textContent = state.next;
-    $('mainRewardPreview').textContent = countDivisors(state.next);
+    
     $('startAt').value = state.next;
     $('progressText').textContent = `次は ${state.next}`;
     $('completedStat').textContent = Math.max(0, state.next - 2);
@@ -1116,5 +1116,3 @@ footer{text-align:center;color:var(--muted);font-size:.8rem;margin-top:18px}
 </script>
 </body>
 </html>
-prime_factorization_gacha_v3.html
-「prime_factorization_gacha_v3.html」を表示しています。
