@@ -1,0 +1,1443 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>素因数分解大戦争 〜そすうさぎと1000の素数〜</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800;900&display=swap" rel="stylesheet">
+<style>
+  body {
+    font-family: 'M PLUS Rounded 1c', system-ui, -apple-system, sans-serif;
+    background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 50%, #2e1065 100%);
+    color: #f8fafc;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+  .bg-stars {
+    background-image:
+      radial-gradient(circle at 18% 22%, rgba(99, 102, 241, 0.28) 0%, transparent 35%),
+      radial-gradient(circle at 82% 28%, rgba(236, 72, 153, 0.24) 0%, transparent 40%),
+      radial-gradient(circle at 50% 85%, rgba(14, 165, 233, 0.22) 0%, transparent 45%);
+  }
+  .card-glass {
+    background: rgba(30, 27, 75, 0.72);
+    backdrop-filter: blur(12px);
+    border: 1.5px solid rgba(255, 255, 255, 0.18);
+  }
+  .card-light {
+    background: rgba(255, 255, 255, 0.96);
+    color: #1e293b;
+  }
+  @keyframes floatUsagi {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-6px); }
+  }
+  .animate-usagi {
+    animation: floatUsagi 2.6s ease-in-out infinite;
+  }
+  @keyframes hitShake {
+    0%, 100% { transform: translateX(0); }
+    20% { transform: translateX(-10px) rotate(-1deg); }
+    40% { transform: translateX(10px) rotate(1deg); }
+    60% { transform: translateX(-6px); }
+    80% { transform: translateX(6px); }
+  }
+  .animate-hit {
+    animation: hitShake 0.35s ease-in-out;
+  }
+  @keyframes popIn {
+    0% { opacity: 0; transform: scale(0.5) translateY(15px); }
+    100% { opacity: 1; transform: scale(1) translateY(0); }
+  }
+  .animate-pop {
+    animation: popIn 0.38s cubic-bezier(0.18, 0.89, 0.32, 1.28) both;
+  }
+  .rarity-N  { background: linear-gradient(135deg, #cbd5e1, #94a3b8); color: #0f172a; }
+  .rarity-R  { background: linear-gradient(135deg, #60a5fa, #2563eb); color: #ffffff; }
+  .rarity-SR { background: linear-gradient(135deg, #34d399, #059669); color: #ffffff; }
+  .rarity-UR { background: linear-gradient(135deg, #f472b6, #9333ea); color: #ffffff; }
+  .rarity-LR { background: linear-gradient(135deg, #fde047, #f59e0b, #ea580c); color: #451a03; }
+
+  .border-N  { border-color: #94a3b8; }
+  .border-R  { border-color: #3b82f6; }
+  .border-SR { border-color: #10b981; }
+  .border-UR { border-color: #c084fc; }
+  .border-LR { border-color: #f59e0b; box-shadow: 0 0 18px rgba(245, 158, 11, 0.45); }
+
+  /* カスタムスクロールバー */
+  ::-webkit-scrollbar { width: 7px; height: 7px; }
+  ::-webkit-scrollbar-track { background: rgba(15, 23, 42, 0.4); border-radius: 999px; }
+  ::-webkit-scrollbar-thumb { background: rgba(139, 92, 246, 0.6); border-radius: 999px; }
+</style>
+</head>
+<body class="bg-stars selection:bg-amber-300 selection:text-slate-900">
+
+<div class="max-w-4xl mx-auto px-3 sm:px-5 py-4 pb-16">
+  <!-- トップHUD -->
+  <header class="card-glass rounded-2xl px-4 py-3 mb-4 flex flex-wrap items-center justify-between gap-3 shadow-xl">
+    <div class="flex items-center gap-2.5 cursor-pointer" onclick="switchView('home')">
+      <div class="w-10 h-10 rounded-xl bg-indigo-950 border-2 border-amber-400 flex items-center justify-center shadow">
+        <span class="text-xl">🐰</span>
+      </div>
+      <div>
+        <h1 class="text-base sm:text-lg font-black tracking-tight text-amber-300 leading-tight">
+          素因数分解大戦争
+        </h1>
+        <p class="text-[11px] text-indigo-200 font-bold">〜そすうさぎと1000の素数〜</p>
+      </div>
+    </div>
+
+    <div class="flex items-center gap-2 flex-wrap">
+      <div class="bg-slate-900/80 border border-amber-400/50 rounded-full px-3.5 py-1.5 flex items-center gap-1.5 shadow-inner">
+        <span class="text-sm">💎</span>
+        <span id="hudPoints" class="font-black text-amber-300 text-sm sm:text-base tabular-nums">300</span>
+        <span class="text-xs text-amber-200/80 font-bold">pt</span>
+      </div>
+      <div class="bg-slate-900/80 border border-cyan-400/50 rounded-full px-3.5 py-1.5 flex items-center gap-1.5 shadow-inner">
+        <span class="text-sm">📖</span>
+        <span id="hudDexCount" class="font-black text-cyan-300 text-sm sm:text-base tabular-nums">3</span>
+        <span class="text-xs text-cyan-200/80 font-bold">/ 168</span>
+      </div>
+      <button id="soundToggleBtn" type="button" onclick="toggleSound()" class="bg-slate-800 hover:bg-slate-700 border border-white/20 rounded-full px-3 py-1.5 text-xs font-extrabold text-white transition">
+        🔊 SE: ON
+      </button>
+    </div>
+  </header>
+
+  <!-- ================= 1. ホーム画面 ================= -->
+  <main id="view-home" class="space-y-4">
+    <!-- ヒーロー＆そすうさぎナビ -->
+    <section class="card-glass rounded-3xl p-4 sm:p-5 shadow-2xl">
+      <div class="flex flex-col sm:flex-row items-center gap-4">
+        <div onclick="speakUsagi()" class="w-24 h-24 sm:w-28 sm:h-28 rounded-3xl bg-gradient-to-b from-indigo-900 to-slate-950 border-2 border-amber-400 flex items-center justify-center shrink-0 shadow-lg cursor-pointer animate-usagi" title="タップしておしゃべり！">
+          <div id="homeUsagiSvg" class="w-20 h-20"></div>
+        </div>
+        <div class="flex-1 w-full bg-white text-slate-800 rounded-2xl p-3.5 sm:p-4 shadow-md relative">
+          <div class="flex items-center justify-between mb-1">
+            <span class="text-xs font-black text-purple-700 bg-purple-100 px-2.5 py-0.5 rounded-full">🐰 案内役：そすうさぎ</span>
+            <span class="text-[11px] text-slate-400 font-bold">タップでヒント！</span>
+          </div>
+          <p id="usagiMessage" class="text-sm sm:text-base font-bold leading-relaxed text-slate-700">
+            ようこそ！1時間ごとにピックアップガチャの対象が「エマープ素数 → 回文素数 → メルセンヌ素数」の順に入れ替わるよ！
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 1時間ローテーション・ピックアップガチャ案内カード（ホーム画面） -->
+    <section id="homePickupCard" class="rounded-3xl p-4 sm:p-5 shadow-2xl border-2 transition-all">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+        <div class="flex items-center gap-2">
+          <span class="bg-white/20 text-white text-xs font-black px-3 py-1 rounded-full">⏰ 1時間ごと入れ替わりPickup</span>
+          <span id="homePickupTimer" class="bg-slate-950/60 text-amber-300 text-xs sm:text-sm font-black px-3 py-1 rounded-full tabular-nums">
+            次の切替まであと 59分59秒
+          </span>
+        </div>
+        <button type="button" onclick="switchView('gacha')" class="bg-amber-400 hover:bg-amber-300 text-slate-950 font-black text-xs sm:text-sm px-4 py-2 rounded-xl shadow-md transition active:scale-95">
+          🔮 ピックアップガチャへ →
+        </button>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-3 items-center mt-3">
+        <div class="md:col-span-2 bg-slate-950/45 rounded-2xl p-3.5 border border-white/15">
+          <div class="flex items-center gap-2 mb-1">
+            <span id="homePickupIcon" class="text-2xl">🔄</span>
+            <h2 id="homePickupTitle" class="text-lg sm:text-xl font-black text-white">エマープ素数ピックアップ開催中！</h2>
+          </div>
+          <p id="homePickupDesc" class="text-xs sm:text-sm text-indigo-100 leading-relaxed mb-2.5">
+            逆から読んでも別の素数になる不思議な素数たちが確率超アップ中！
+          </p>
+          <div class="text-[11px] font-extrabold text-amber-200 mb-1">▼ 現在のピックアップ対象素数（緑枠＝所持済）</div>
+          <div id="homePickupBadges" class="flex flex-wrap gap-1.5 max-h-24 overflow-y-auto pr-1"></div>
+        </div>
+
+        <!-- タイムスケジュール（現在 → 1時間後 → 2時間後） -->
+        <div class="bg-slate-950/55 rounded-2xl p-3 border border-white/15 space-y-1.5">
+          <div class="text-xs font-black text-indigo-200 mb-1">📅 ローテーション予定</div>
+          <div id="homeScheduleList" class="space-y-1.5 text-xs"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- バトル出撃選択 -->
+    <section class="card-glass rounded-3xl p-4 sm:p-5 shadow-2xl">
+      <h2 class="text-base sm:text-lg font-black text-amber-300 mb-3 flex items-center gap-2">
+        <span>⚔️ バトルステージ出撃</span>
+        <span class="text-xs font-bold text-indigo-200 bg-indigo-950/80 px-2.5 py-0.5 rounded-full">報酬＝約数の個数＋桁数 pt</span>
+      </h2>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+        <!-- 通常素因数分解バトル -->
+        <div onclick="switchView('battle')" class="cursor-pointer rounded-2xl p-4 bg-gradient-to-br from-blue-600 to-indigo-700 hover:from-blue-500 hover:to-indigo-600 border-2 border-blue-300/50 shadow-lg transition transform hover:-translate-y-0.5 active:scale-98 flex flex-col justify-between">
+          <div>
+            <span class="inline-block bg-black/30 text-blue-100 text-[11px] font-black px-2.5 py-0.5 rounded-full mb-1.5">タイムアタック＆コンボ</span>
+            <h3 class="text-xl font-black text-white mb-1">⚡ 通常素因数分解バトル</h3>
+            <p class="text-xs text-blue-100 leading-relaxed mb-3">
+              初級(2〜3桁)・中級(3〜4桁)・上級(4〜5桁)を選択！素数ボタンや手持ちそすうさぎで連続撃破しよう！
+            </p>
+          </div>
+          <div class="bg-white text-indigo-950 font-black text-center py-2.5 rounded-xl text-sm shadow">
+            ▶ バトルに出撃する
+          </div>
+        </div>
+
+        <!-- 巨大合成数レイドバトル（7〜8桁） -->
+        <div onclick="switchView('raid')" class="cursor-pointer rounded-2xl p-4 bg-gradient-to-br from-rose-600 via-purple-700 to-indigo-800 hover:brightness-110 border-2 border-amber-300/60 shadow-lg transition transform hover:-translate-y-0.5 active:scale-98 flex flex-col justify-between">
+          <div>
+            <span class="inline-block bg-amber-400 text-slate-950 text-[11px] font-black px-2.5 py-0.5 rounded-full mb-1.5">🔥 7〜8桁（100万〜9999万）</span>
+            <h3 class="text-xl font-black text-white mb-1">🐉 巨大合成数レイドバトル</h3>
+            <p class="text-xs text-rose-100 leading-relaxed mb-3">
+              7〜8桁の超巨大ボスが出現！手持ちそすうさぎの援護攻撃や割り切れヒントを駆使して1まで削り倒せ！
+            </p>
+          </div>
+          <div class="bg-amber-300 text-slate-950 font-black text-center py-2.5 rounded-xl text-sm shadow">
+            ▶ 巨大ボス討伐へ挑む
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 下部メインナビボタン -->
+    <section class="grid grid-cols-3 gap-2.5 sm:gap-3.5">
+      <button type="button" onclick="switchView('gacha')" class="rounded-2xl p-3.5 sm:p-4 bg-gradient-to-b from-amber-500 to-orange-600 hover:brightness-105 border-2 border-amber-200/60 shadow-lg flex flex-col items-center gap-1 transition active:scale-95">
+        <span class="text-2xl sm:text-3xl">🔮</span>
+        <span class="font-black text-sm sm:text-base text-white">素数ガチャ</span>
+      </button>
+      <button type="button" onclick="switchView('dex')" class="rounded-2xl p-3.5 sm:p-4 bg-gradient-to-b from-cyan-500 to-blue-600 hover:brightness-105 border-2 border-cyan-200/60 shadow-lg flex flex-col items-center gap-1 transition active:scale-95">
+        <span class="text-2xl sm:text-3xl">📖</span>
+        <span class="font-black text-sm sm:text-base text-white">そすうさぎ図鑑</span>
+      </button>
+      <button type="button" onclick="switchView('settings')" class="rounded-2xl p-3.5 sm:p-4 bg-gradient-to-b from-slate-600 to-slate-800 hover:brightness-110 border-2 border-slate-400/40 shadow-lg flex flex-col items-center gap-1 transition active:scale-95">
+        <span class="text-2xl sm:text-3xl">⚙️</span>
+        <span class="font-black text-sm sm:text-base text-white">データ・遊び方</span>
+      </button>
+    </section>
+  </main>
+
+  <!-- ================= 2. 通常素因数分解バトル画面 ================= -->
+  <section id="view-battle" class="hidden space-y-4">
+    <div class="card-light rounded-3xl p-4 sm:p-6 shadow-2xl">
+      <div class="flex flex-wrap items-center justify-between gap-2 pb-3 mb-4 border-b border-slate-200">
+        <button type="button" onclick="stopBattleAndHome()" class="bg-slate-800 hover:bg-slate-700 text-white text-xs sm:text-sm font-black px-3.5 py-2 rounded-xl transition">
+          🏠 ホームへ戻る
+        </button>
+        <div class="flex items-center gap-1.5">
+          <button type="button" onclick="setBattleDiff('easy')" id="diff-easy" class="px-3 py-1.5 rounded-xl text-xs font-black border-2 transition">初級(2〜3桁)</button>
+          <button type="button" onclick="setBattleDiff('normal')" id="diff-normal" class="px-3 py-1.5 rounded-xl text-xs font-black border-2 transition">中級(3〜4桁)</button>
+          <button type="button" onclick="setBattleDiff('hard')" id="diff-hard" class="px-3 py-1.5 rounded-xl text-xs font-black border-2 transition">上級(4〜5桁)</button>
+        </div>
+      </div>
+
+      <!-- ステータスバー -->
+      <div class="grid grid-cols-3 gap-2 mb-4 text-center">
+        <div class="bg-indigo-50 rounded-2xl p-2.5 border border-indigo-200">
+          <div class="text-[11px] font-bold text-indigo-500">残り時間</div>
+          <div id="battleTimer" class="text-xl sm:text-2xl font-black text-indigo-700 tabular-nums">60.0s</div>
+        </div>
+        <div class="bg-amber-50 rounded-2xl p-2.5 border border-amber-200">
+          <div class="text-[11px] font-bold text-amber-600">連続コンボ</div>
+          <div id="battleCombo" class="text-xl sm:text-2xl font-black text-amber-600 tabular-nums">0 COMBO</div>
+        </div>
+        <div class="bg-emerald-50 rounded-2xl p-2.5 border border-emerald-200">
+          <div class="text-[11px] font-bold text-emerald-600">撃破予定報酬</div>
+          <div id="battleEstReward" class="text-xl sm:text-2xl font-black text-emerald-600 tabular-nums">+0 pt</div>
+        </div>
+      </div>
+
+      <!-- ターゲット表示 -->
+      <div id="battleTargetBox" class="bg-gradient-to-br from-indigo-900 to-slate-900 text-white rounded-2xl p-5 text-center mb-4 shadow-inner relative overflow-hidden">
+        <div class="text-xs text-indigo-300 font-bold mb-1">ターゲット合成数（1になるまで素因数で割ろう！）</div>
+        <div id="battleCurrentNum" class="text-4xl sm:text-6xl font-black tracking-wider text-amber-300 tabular-nums my-1">360</div>
+        <div id="battleHistory" class="text-xs text-cyan-300 font-bold min-h-[1.25rem] mt-1"></div>
+      </div>
+
+      <!-- クイック素数ボタン（2〜31） -->
+      <div class="mb-3">
+        <div class="text-xs font-extrabold text-slate-500 mb-1.5">⚡ クイック素数アタック（タップで即割り算！）</div>
+        <div id="battleQuickPrimes" class="grid grid-cols-6 sm:grid-cols-11 gap-1.5"></div>
+      </div>
+
+      <!-- 手持ちそすうさぎデッキ攻撃 -->
+      <div class="mb-3 bg-slate-50 rounded-2xl p-3 border border-slate-200">
+        <div class="flex items-center justify-between mb-1.5">
+          <span class="text-xs font-extrabold text-purple-700">🐰 手持ちそすうさぎデッキ攻撃</span>
+          <span class="text-[11px] text-slate-400 font-bold">所持中の大きな素数も一撃！</span>
+        </div>
+        <div id="battleDeckChips" class="flex flex-wrap gap-1.5 max-h-24 overflow-y-auto"></div>
+      </div>
+
+      <!-- テンキー直接入力 -->
+      <div class="flex gap-2 items-center">
+        <input id="battleCustomInput" type="number" min="2" max="997" placeholder="任意の素数を入力 (例: 37)" class="flex-1 px-3.5 py-2.5 rounded-xl border-2 border-slate-300 font-black text-base focus:outline-none focus:border-indigo-600">
+        <button type="button" onclick="attackBattleCustom()" class="bg-indigo-600 hover:bg-indigo-500 text-white font-black px-5 py-2.5 rounded-xl shadow transition active:scale-95">
+          攻撃！
+        </button>
+        <button type="button" onclick="skipBattleTarget()" class="bg-slate-200 hover:bg-slate-300 text-slate-700 font-black px-3.5 py-2.5 rounded-xl text-xs transition">
+          パス
+        </button>
+      </div>
+
+      <div id="battleFeedback" class="mt-3 p-3 rounded-xl text-sm font-bold hidden"></div>
+    </div>
+  </section>
+
+  <!-- ================= 3. 巨大合成数レイドバトル画面（7〜8桁） ================= -->
+  <section id="view-raid" class="hidden space-y-4">
+    <div class="card-light rounded-3xl p-4 sm:p-6 shadow-2xl">
+      <div class="flex flex-wrap items-center justify-between gap-2 pb-3 mb-4 border-b border-slate-200">
+        <button type="button" onclick="switchView('home')" class="bg-slate-800 hover:bg-slate-700 text-white text-xs sm:text-sm font-black px-3.5 py-2 rounded-xl transition">
+          🏠 ホームへ戻る
+        </button>
+        <div class="flex items-center gap-2">
+          <span class="bg-rose-100 text-rose-700 font-black text-xs px-3 py-1 rounded-full">🔥 7〜8桁レイド討伐戦</span>
+          <button type="button" onclick="spawnRaidBoss()" class="bg-slate-200 hover:bg-slate-300 text-slate-700 font-black text-xs px-3 py-1.5 rounded-xl">
+            🔄 ボス再抽選
+          </button>
+        </div>
+      </div>
+
+      <!-- レイドボスアリーナ -->
+      <div id="raidArenaBox" class="rounded-3xl p-5 text-white bg-gradient-to-br from-slate-900 via-purple-950 to-rose-950 border-2 border-amber-400/60 shadow-xl mb-4 relative overflow-hidden">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+          <span id="raidBossName" class="text-sm sm:text-base font-black text-amber-300">🐉 千万級アビス・コンポジット</span>
+          <span id="raidDigitsTag" class="bg-rose-600 text-white text-xs font-black px-2.5 py-0.5 rounded-full">8桁</span>
+        </div>
+
+        <div class="text-center my-2">
+          <div class="text-xs text-rose-200 font-bold">残りの巨大合成数（1になるまで素因数で削り切れ！）</div>
+          <div id="raidCurrentNum" class="text-3xl sm:text-5xl font-black tracking-wider text-white drop-shadow my-1.5 tabular-nums">
+            24,680,135
+          </div>
+        </div>
+
+        <!-- HPゲージ（対数スケールで減りを実感） -->
+        <div class="w-full h-4 bg-black/50 rounded-full overflow-hidden border border-white/20 my-2">
+          <div id="raidHpBar" class="h-full bg-gradient-to-r from-rose-500 via-amber-400 to-yellow-300 transition-all duration-300" style="width: 100%"></div>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between text-xs font-bold text-indigo-200 gap-2 mt-2">
+          <span>残り攻撃回数: <strong id="raidTurns" class="text-amber-300 text-sm">18</strong> 回</span>
+          <span>撃破報酬: <strong id="raidRewardEst" class="text-emerald-300 text-sm">+48 pt</strong></span>
+        </div>
+        <div id="raidFactorLog" class="text-xs text-cyan-300 font-bold mt-2 min-h-[1.25rem] break-all"></div>
+      </div>
+
+      <!-- 割り切れスキャン＆ヒントバー -->
+      <div class="bg-amber-50 border border-amber-300 rounded-2xl p-3 mb-3 flex flex-wrap items-center justify-between gap-2">
+        <div class="flex items-center gap-2">
+          <span class="text-lg">🔍</span>
+          <div>
+            <div class="text-xs font-black text-amber-800">そすうさぎの素因数スキャンヒント</div>
+            <div id="raidHintText" class="text-xs sm:text-sm font-bold text-slate-700">スキャンボタンを押すと割り切れる素数のヒントがわかるよ！</div>
+          </div>
+        </div>
+        <button type="button" onclick="scanRaidHint()" class="bg-amber-400 hover:bg-amber-300 text-slate-950 font-black text-xs px-3.5 py-2 rounded-xl shadow-sm transition shrink-0">
+          ✨ 自動スキャン（無料）
+        </button>
+      </div>
+
+      <!-- 手持ちそすうさぎワンタップ援護攻撃 -->
+      <div class="bg-indigo-50/80 border border-indigo-200 rounded-2xl p-3 mb-3">
+        <div class="flex items-center justify-between mb-1.5">
+          <span class="text-xs font-black text-indigo-800">🐰 手持ちそすうさぎ援護攻撃（タップで即攻撃！）</span>
+          <span class="text-[11px] font-bold text-indigo-500">割り切れるキャラは✨マーク表示</span>
+        </div>
+        <div id="raidAllyDeck" class="flex flex-wrap gap-1.5 max-h-32 overflow-y-auto"></div>
+      </div>
+
+      <!-- テンキー入力（素数または累乗の積もOK） -->
+      <div class="flex flex-col sm:flex-row gap-2">
+        <input id="raidCustomInput" type="text" placeholder="素数 or 累乗で攻撃 (例: 2^4 や 13)" class="flex-1 px-3.5 py-2.5 rounded-xl border-2 border-slate-300 font-black text-base focus:outline-none focus:border-rose-600">
+        <button type="button" onclick="attackRaidCustom()" class="bg-gradient-to-r from-rose-600 to-purple-700 hover:brightness-110 text-white font-black px-6 py-2.5 rounded-xl shadow-md transition active:scale-95">
+          ⚔️ 素因数アタック！
+        </button>
+      </div>
+
+      <div id="raidFeedback" class="mt-3 p-3 rounded-xl text-sm font-bold hidden"></div>
+    </div>
+  </section>
+
+  <!-- ================= 4. 1時間ローテーション・ピックアップガチャ画面 ================= -->
+  <section id="view-gacha" class="hidden space-y-4">
+    <div class="card-light rounded-3xl p-4 sm:p-6 shadow-2xl">
+      <div class="flex flex-wrap items-center justify-between gap-2 pb-3 mb-4 border-b border-slate-200">
+        <button type="button" onclick="switchView('home')" class="bg-slate-800 hover:bg-slate-700 text-white text-xs sm:text-sm font-black px-3.5 py-2 rounded-xl transition">
+          🏠 ホームへ戻る
+        </button>
+        <div class="text-sm font-black text-amber-600 bg-amber-50 border border-amber-300 px-3.5 py-1.5 rounded-full">
+          💎 所持ポイント: <span id="gachaPoints">300</span> pt
+        </div>
+      </div>
+
+      <!-- 1時間ローテーションバナー -->
+      <div id="gachaBannerBox" class="rounded-3xl p-5 text-white shadow-xl mb-4 border-2 transition-all">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+          <span class="bg-black/35 text-xs font-black px-3 py-1 rounded-full">⏰ 毎時ローテーションPickup開催中</span>
+          <span id="gachaTimer" class="bg-white text-slate-900 text-xs sm:text-sm font-black px-3.5 py-1 rounded-full shadow tabular-nums">
+            次のピックアップまであと 59分59秒
+          </span>
+        </div>
+
+        <div class="flex items-center gap-3 my-2">
+          <span id="gachaBannerIcon" class="text-4xl">🔄</span>
+          <div>
+            <h2 id="gachaBannerTitle" class="text-xl sm:text-2xl font-black tracking-tight">エマープ素数ピックアップ</h2>
+            <p id="gachaBannerMathDesc" class="text-xs sm:text-sm text-white/90 font-bold mt-0.5">
+              逆から読んでも別の素数になる「エマープ素数」の出現率が超アップ！
+            </p>
+          </div>
+        </div>
+
+        <!-- 対象素数リスト -->
+        <div class="bg-black/30 rounded-2xl p-3 mt-3 border border-white/15">
+          <div class="flex items-center justify-between text-xs font-black text-amber-200 mb-1.5">
+            <span>🎯 現在のピックアップ対象一覧（出現率UP！）</span>
+            <span id="gachaTargetCount">全36種</span>
+          </div>
+          <div id="gachaTargetList" class="flex flex-wrap gap-1.5 max-h-28 overflow-y-auto pr-1"></div>
+        </div>
+
+        <!-- 3時間スケジュール -->
+        <div class="mt-3 bg-white/10 rounded-xl p-2.5">
+          <div class="text-[11px] font-black text-white/80 mb-1">🕒 ピックアップ入れ替わりスケジュール（1時間ごと）</div>
+          <div id="gachaScheduleRow" class="grid grid-cols-3 gap-1.5 text-center text-xs"></div>
+        </div>
+      </div>
+
+      <!-- ガチャ実行ボタン -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-4">
+        <button type="button" id="btnPull1" onclick="pullGacha(1)" class="rounded-2xl p-4 bg-gradient-to-r from-amber-400 to-orange-500 hover:brightness-105 disabled:opacity-45 text-slate-950 font-black shadow-lg transition active:scale-98 flex flex-col items-center">
+          <span class="text-lg">🔮 1回召喚する</span>
+          <span class="text-xs bg-white/75 px-3 py-0.5 rounded-full mt-1">消費：100 pt</span>
+        </button>
+        <button type="button" id="btnPull10" onclick="pullGacha(10)" class="rounded-2xl p-4 bg-gradient-to-r from-fuchsia-600 via-purple-600 to-indigo-600 hover:brightness-105 disabled:opacity-45 text-white font-black shadow-lg transition active:scale-98 flex flex-col items-center">
+          <span class="text-lg">✨ 10連召喚する（100ptお得！）</span>
+          <span class="text-xs bg-black/30 px-3 py-0.5 rounded-full mt-1">消費：900 pt</span>
+        </button>
+      </div>
+
+      <!-- 確率・仕様説明 -->
+      <div class="bg-slate-50 rounded-2xl p-3.5 border border-slate-200 text-xs text-slate-600 space-y-1">
+        <div class="font-black text-slate-800">📊 召喚ルール＆レアリティ</div>
+        <p>・2〜997までの全168種類の「そすうさぎ」が登場します（リーダースキルは廃止され、純粋なコレクション＆バトル援護キャラとして活躍します）。</p>
+        <p>・開催中のピックアップ対象素数は、通常時と比べて<strong>排出率が大幅にアップ（LR枠のメルセンヌ素数も特別ピックアップ！）</strong>します。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 5. そすうさぎ図鑑画面（全168種） ================= -->
+  <section id="view-dex" class="hidden space-y-4">
+    <div class="card-light rounded-3xl p-4 sm:p-6 shadow-2xl">
+      <div class="flex flex-wrap items-center justify-between gap-2 pb-3 mb-4 border-b border-slate-200">
+        <button type="button" onclick="switchView('home')" class="bg-slate-800 hover:bg-slate-700 text-white text-xs sm:text-sm font-black px-3.5 py-2 rounded-xl transition">
+          🏠 ホームへ戻る
+        </button>
+        <div class="text-sm font-black text-cyan-700 bg-cyan-50 border border-cyan-300 px-3.5 py-1.5 rounded-full">
+          📖 発見数: <span id="dexProgressText">3 / 168</span>（達成率 <span id="dexPercentText">1.8</span>%）
+        </div>
+      </div>
+
+      <!-- フィルターボタン -->
+      <div class="flex flex-wrap gap-1.5 mb-4" id="dexFilterBar">
+        <button type="button" data-filter="ALL" class="dex-filter-btn px-3 py-1.5 rounded-xl text-xs font-black bg-indigo-600 text-white">すべて(168)</button>
+        <button type="button" data-filter="OWNED" class="dex-filter-btn px-3 py-1.5 rounded-xl text-xs font-black bg-slate-100 text-slate-700">所持のみ</button>
+        <button type="button" data-filter="UNOWNED" class="dex-filter-btn px-3 py-1.5 rounded-xl text-xs font-black bg-slate-100 text-slate-700">未所持</button>
+        <button type="button" data-filter="EMIRP" class="dex-filter-btn px-3 py-1.5 rounded-xl text-xs font-black bg-sky-100 text-sky-800">🔄 エマープ素数</button>
+        <button type="button" data-filter="PALINDROME" class="dex-filter-btn px-3 py-1.5 rounded-xl text-xs font-black bg-pink-100 text-pink-800">🪞 回文素数</button>
+        <button type="button" data-filter="MERSENNE" class="dex-filter-btn px-3 py-1.5 rounded-xl text-xs font-black bg-amber-100 text-amber-800">⚡ メルセンヌ素数</button>
+        <button type="button" data-filter="TWIN" class="dex-filter-btn px-3 py-1.5 rounded-xl text-xs font-black bg-emerald-100 text-emerald-800">👯 双子素数</button>
+      </div>
+
+      <div id="dexGrid" class="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-5 gap-2.5 max-h-[540px] overflow-y-auto pr-1"></div>
+    </div>
+  </section>
+
+  <!-- ================= 6. データ・遊び方画面 ================= -->
+  <section id="view-settings" class="hidden space-y-4">
+    <div class="card-light rounded-3xl p-4 sm:p-6 shadow-2xl space-y-4">
+      <div class="flex items-center justify-between pb-3 border-b border-slate-200">
+        <button type="button" onclick="switchView('home')" class="bg-slate-800 hover:bg-slate-700 text-white text-xs sm:text-sm font-black px-3.5 py-2 rounded-xl transition">
+          🏠 ホームへ戻る
+        </button>
+        <h2 class="text-base sm:text-lg font-black text-slate-800">⚙️ 遊び方＆セーブデータ管理</h2>
+      </div>
+
+      <div class="bg-indigo-50 rounded-2xl p-4 border border-indigo-200 space-y-2 text-xs sm:text-sm text-slate-700">
+        <h3 class="font-black text-indigo-900 text-base">📘 ゲームのルール</h3>
+        <p><strong>1. 獲得ポイント：</strong> 合成数 <span class="font-mono font-bold">N</span> を1まで素因数分解すると、<strong>「N の正の約数の個数 ＋ N の桁数」</strong>のポイントを獲得します。</p>
+        <p><strong>2. 1時間ごとのピックアップガチャ：</strong> 毎時00分にピックアップ対象が自動で入れ替わります（<strong>エマープ素数 → 回文素数 → メルセンヌ素数</strong> のローテーション）。</p>
+        <p><strong>3. 7〜8桁レイドバトル：</strong> 1,000,000〜99,999,999の巨大合成数を、手持ちそすうさぎの援護攻撃や素因数入力で分解して討伐します。</p>
+      </div>
+
+      <div class="bg-rose-50 rounded-2xl p-4 border border-rose-200">
+        <h3 class="font-black text-rose-800 text-sm mb-1">⚠️ セーブデータのリセット</h3>
+        <p class="text-xs text-rose-700 mb-3">データを初期化して、最初の状態（300pt・所持素数 2, 3, 5）に戻します。</p>
+        <button type="button" id="resetConfirmBtn" onclick="handleResetData()" class="bg-rose-600 hover:bg-rose-500 text-white font-black text-xs px-4 py-2.5 rounded-xl shadow transition">
+          データを初期化する
+        </button>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ガチャ結果演出モーダル -->
+<div id="gachaModal" class="fixed inset-0 z-50 hidden bg-slate-950/90 backdrop-blur-md flex items-center justify-center p-3 sm:p-5">
+  <div class="bg-white text-slate-900 rounded-3xl max-w-2xl w-full p-5 sm:p-6 shadow-2xl border-4 border-amber-400 max-h-[90vh] flex flex-col">
+    <div class="flex items-center justify-between mb-3">
+      <h3 class="text-lg sm:text-xl font-black text-indigo-900 flex items-center gap-2">
+        <span>✨ 召喚結果</span>
+        <span id="modalPickupBadge" class="text-xs bg-amber-400 text-slate-950 px-2.5 py-0.5 rounded-full">Pickup反映済</span>
+      </h3>
+      <span class="text-xs font-bold text-slate-500">図鑑に自動登録されました</span>
+    </div>
+
+    <div id="modalResultGrid" class="grid grid-cols-2 sm:grid-cols-5 gap-2.5 overflow-y-auto py-2 pr-1 flex-1"></div>
+
+    <div class="mt-4 pt-3 border-t border-slate-200 flex flex-wrap gap-2 justify-end">
+      <button type="button" onclick="closeGachaModal()" class="bg-slate-800 hover:bg-slate-700 text-white font-black px-5 py-2.5 rounded-xl text-sm">
+        閉じる
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- 図鑑詳細モーダル -->
+<div id="dexDetailModal" class="fixed inset-0 z-50 hidden bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4" onclick="if(event.target===this)this.classList.add('hidden')">
+  <div class="bg-white text-slate-900 rounded-3xl max-w-sm w-full p-5 shadow-2xl border-2 border-indigo-300 text-center">
+    <div id="dexDetailContent"></div>
+    <button type="button" onclick="document.getElementById('dexDetailModal').classList.add('hidden')" class="mt-4 w-full bg-indigo-600 hover:bg-indigo-500 text-white font-black py-2.5 rounded-xl text-sm">
+      閉じる
+    </button>
+  </div>
+</div>
+
+<script>
+(() => {
+  const STORAGE_KEY = 'sosuUsagiWar_save_v1';
+
+  // ==================== 1. 1000以下の全168素数と数学的性質データ構築 ====================
+  const MERSENNE_PRIMES = new Set([3, 7, 31, 127]);
+
+  function checkPrime(n) {
+    if (n < 2) return false;
+    if (n === 2) return true;
+    if (n % 2 === 0) return false;
+    for (let i = 3; i * i <= n; i += 2) {
+      if (n % i === 0) return false;
+    }
+    return true;
+  }
+
+  // そすうさぎ個別のSVGイラスト生成（素数の性質や大きさに応じて色・耳飾り・表情が変化）
+  function createUsagiSvg(p, meta, locked = false) {
+    if (locked) {
+      return `
+        <svg viewBox="0 0 120 120" class="w-full h-full opacity-40">
+          <path d="M38 48 C33 18, 52 14, 54 44" fill="#cbd5e1" stroke="#64748b" stroke-width="4" stroke-linecap="round"/>
+          <path d="M66 44 C68 14, 87 18, 82 48" fill="#cbd5e1" stroke="#64748b" stroke-width="4" stroke-linecap="round"/>
+          <ellipse cx="60" cy="72" rx="30" ry="26" fill="#e2e8f0" stroke="#64748b" stroke-width="4"/>
+          <text x="60" y="79" text-anchor="middle" font-size="22" font-weight="900" fill="#64748b">?</text>
+        </svg>
+      `;
+    }
+
+    let bodyColor = '#ffffff';
+    let earInner = '#fbcfe8';
+    let strokeColor = '#1e293b';
+    let aura = '';
+
+    if (meta.isMersenne) {
+      bodyColor = '#fef08a';
+      earInner = '#f59e0b';
+      strokeColor = '#78350f';
+      aura = `<circle cx="60" cy="68" r="46" fill="none" stroke="#f59e0b" stroke-width="3" stroke-dasharray="6 4"/>`;
+    } else if (meta.isEmirp) {
+      bodyColor = '#e0f2fe';
+      earInner = '#38bdf8';
+      strokeColor = '#0c4a6e';
+    } else if (meta.isPalindrome) {
+      bodyColor = '#fce7f3';
+      earInner = '#f472b6';
+      strokeColor = '#831843';
+    } else if (meta.isTwin) {
+      bodyColor = '#dcfce7';
+      earInner = '#34d399';
+      strokeColor = '#064e3b';
+    }
+
+    const crown = (meta.rarity === 'LR' || meta.rarity === 'UR')
+      ? `<polygon points="48,38 54,26 60,35 66,26 72,38" fill="#fbbf24" stroke="#b45309" stroke-width="2"/>`
+      : '';
+
+    const twinRibbon = meta.isTwin
+      ? `<circle cx="36" cy="46" r="5" fill="#10b981"/><circle cx="84" cy="46" r="5" fill="#10b981"/>`
+      : '';
+
+    return `
+      <svg viewBox="0 0 120 120" class="w-full h-full">
+        ${aura}
+        <path d="M38 48 C33 16, 52 12, 54 44" fill="${bodyColor}" stroke="${strokeColor}" stroke-width="4" stroke-linecap="round"/>
+        <path d="M42 44 C39 24, 49 22, 50 43" fill="${earInner}"/>
+        <path d="M66 44 C68 12, 87 16, 82 48" fill="${bodyColor}" stroke="${strokeColor}" stroke-width="4" stroke-linecap="round"/>
+        <path d="M70 43 C71 22, 81 24, 78 44" fill="${earInner}"/>
+        ${crown}
+        ${twinRibbon}
+        <ellipse cx="60" cy="72" rx="30" ry="26" fill="${bodyColor}" stroke="${strokeColor}" stroke-width="4"/>
+        <circle cx="49" cy="67" r="3.2" fill="${strokeColor}"/>
+        <circle cx="71" cy="67" r="3.2" fill="${strokeColor}"/>
+        <ellipse cx="60" cy="76" rx="4.5" ry="5.5" fill="${earInner}" stroke="${strokeColor}" stroke-width="2.5"/>
+        <line x1="33" y1="71" x2="20" y2="68" stroke="${strokeColor}" stroke-width="2.5" stroke-linecap="round"/>
+        <line x1="33" y1="78" x2="20" y2="81" stroke="${strokeColor}" stroke-width="2.5" stroke-linecap="round"/>
+        <line x1="87" y1="71" x2="100" y2="68" stroke="${strokeColor}" stroke-width="2.5" stroke-linecap="round"/>
+        <line x1="87" y1="78" x2="100" y2="81" stroke="${strokeColor}" stroke-width="2.5" stroke-linecap="round"/>
+      </svg>
+    `;
+  }
+
+  const PRIMES = [];
+  const PRIME_MAP = {};
+
+  for (let p = 2; p <= 1000; p++) {
+    if (!checkPrime(p)) continue;
+    const s = String(p);
+    const revStr = s.split('').reverse().join('');
+    const revNum = Number(revStr);
+
+    const isPalindrome = s === revStr; // 1桁素数(2,3,5,7)や11, 101...も回文素数
+    const isEmirp = !isPalindrome && revNum <= 1000 && checkPrime(revNum);
+    const isMersenne = MERSENNE_PRIMES.has(p);
+    const isTwin = (p > 2 && checkPrime(p - 2)) || (p + 2 <= 1000 && checkPrime(p + 2));
+    const isSophieGermain = checkPrime(2 * p + 1);
+
+    let rarity = 'N';
+    if (isMersenne || p >= 700) rarity = 'LR';
+    else if (isEmirp || isPalindrome || p >= 400) rarity = 'UR';
+    else if (isTwin || p >= 150) rarity = 'SR';
+    else if (p >= 30) rarity = 'R';
+
+    const info = {
+      p,
+      rarity,
+      isEmirp,
+      emirpPartner: isEmirp ? revNum : null,
+      isPalindrome,
+      isMersenne,
+      isTwin,
+      isSophieGermain
+    };
+    PRIMES.push(info);
+    PRIME_MAP[p] = info;
+  }
+
+  // ==================== 2. 1時間ローテーション・ピックアップ定義 ====================
+  const PICKUP_SLOTS = [
+    {
+      slot: 0,
+      key: 'EMIRP',
+      icon: '🔄',
+      title: 'エマープ素数ピックアップ',
+      shortName: 'エマープ素数',
+      mathDesc: '桁を逆順にしても別の素数になる「エマープ素数（例：13↔31, 17↔71）」の出現率が超アップ！',
+      bgClass: 'bg-gradient-to-br from-sky-600 via-blue-700 to-indigo-800 border-sky-300',
+      targets: PRIMES.filter(x => x.isEmirp).map(x => x.p),
+      isTarget: item => item.isEmirp,
+      weightBoost: 6.5
+    },
+    {
+      slot: 1,
+      key: 'PALINDROME',
+      icon: '🪞',
+      title: '回文素数ピックアップ',
+      shortName: '回文素数',
+      mathDesc: '左から読んでも右から読んでも同じ数になる「回文素数（例：11, 101, 131, 757）」の出現率が超アップ！',
+      bgClass: 'bg-gradient-to-br from-pink-600 via-rose-600 to-purple-800 border-pink-300',
+      targets: PRIMES.filter(x => x.isPalindrome).map(x => x.p),
+      isTarget: item => item.isPalindrome,
+      weightBoost: 8.5
+    },
+    {
+      slot: 2,
+      key: 'MERSENNE',
+      icon: '⚡',
+      title: 'メルセンヌ素数ピックアップ',
+      shortName: 'メルセンヌ素数',
+      mathDesc: '「2^p - 1」の形で表される伝説の素数（3, 7, 31, 127）の出現率が超大幅アップ！',
+      bgClass: 'bg-gradient-to-br from-amber-500 via-orange-600 to-red-700 border-amber-200',
+      targets: PRIMES.filter(x => x.isMersenne).map(x => x.p),
+      isTarget: item => item.isMersenne,
+      weightBoost: 18.0
+    }
+  ];
+
+  function getCurrentPickupState() {
+    const now = Date.now();
+    const hourIndex = Math.floor(now / 3600000);
+    const slotIndex = ((hourIndex % 3) + 3) % 3;
+    const nextSlotIndex = (slotIndex + 1) % 3;
+    const next2SlotIndex = (slotIndex + 2) % 3;
+
+    const nextHourMs = (hourIndex + 1) * 3600000;
+    const remSec = Math.max(0, Math.floor((nextHourMs - now) / 1000));
+    const mm = String(Math.floor(remSec / 60)).padStart(2, '0');
+    const ss = String(remSec % 60).padStart(2, '0');
+
+    return {
+      current: PICKUP_SLOTS[slotIndex],
+      next: PICKUP_SLOTS[nextSlotIndex],
+      next2: PICKUP_SLOTS[next2SlotIndex],
+      countdownText: `${mm}分${ss}秒`
+    };
+  }
+
+  // ==================== 3. セーブデータ＆効果音（Web Audio API） ====================
+  let state = {
+    points: 300,
+    owned: { 2: 1, 3: 1, 5: 1 },
+    soundOn: true
+  };
+
+  function loadState() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (parsed && typeof parsed.points === 'number' && parsed.owned) {
+          state = {
+            points: Math.max(0, Math.floor(parsed.points)),
+            owned: parsed.owned,
+            soundOn: parsed.soundOn !== false
+          };
+        }
+      }
+    } catch (e) {}
+  }
+
+  function saveState() {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    } catch (e) {}
+  }
+
+  let audioCtx = null;
+  function playTone(freq, type = 'sine', duration = 0.12, gainVal = 0.14, delay = 0) {
+    if (!state.soundOn) return;
+    try {
+      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = type;
+      osc.frequency.setValueAtTime(freq, audioCtx.currentTime + delay);
+      gain.gain.setValueAtTime(gainVal, audioCtx.currentTime + delay);
+      gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + delay + duration);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start(audioCtx.currentTime + delay);
+      osc.stop(audioCtx.currentTime + delay + duration);
+    } catch (e) {}
+  }
+
+  function sfxHit() {
+    playTone(520, 'triangle', 0.09, 0.16, 0);
+    playTone(780, 'sine', 0.11, 0.14, 0.04);
+  }
+  function sfxMiss() {
+    playTone(180, 'sawtooth', 0.18, 0.15, 0);
+    playTone(140, 'sawtooth', 0.2, 0.15, 0.08);
+  }
+  function sfxVictory() {
+    [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => playTone(f, 'triangle', 0.18, 0.16, i * 0.07));
+  }
+  function sfxGacha(hasHighRare) {
+    [440, 554, 659, 880].forEach((f, i) => playTone(f, 'sine', 0.14, 0.14, i * 0.06));
+    if (hasHighRare) {
+      [1046.5, 1318.5, 1567.98].forEach((f, i) => playTone(f, 'triangle', 0.25, 0.18, 0.28 + i * 0.08));
+    }
+  }
+
+  window.toggleSound = function() {
+    state.soundOn = !state.soundOn;
+    saveState();
+    updateHud();
+  };
+
+  // ==================== 4. 数学ユーティリティ ====================
+  function primeFactorize(n) {
+    const res = [];
+    let x = n;
+    for (let p = 2; p * p <= x; p += (p === 2 ? 1 : 2)) {
+      while (x % p === 0) {
+        res.push(p);
+        x = Math.floor(x / p);
+      }
+    }
+    if (x > 1) res.push(x);
+    return res;
+  }
+
+  // 獲得ポイント：正の約数の個数 ＋ 桁数
+  function calcPoints(n) {
+    const digits = String(n).length;
+    const fs = primeFactorize(n);
+    const counts = {};
+    fs.forEach(p => counts[p] = (counts[p] || 0) + 1);
+    const divisors = Object.values(counts).reduce((acc, c) => acc * (c + 1), 1);
+    return divisors + digits;
+  }
+
+  // 素数または累乗の積（例: "2^3", "3 * 5"）をパースして検証
+  function parseFactorInput(str) {
+    const cleaned = str.trim().replace(/[×＊*·⋅、，,]/g, ' ').replace(/\s+/g, ' ');
+    if (!cleaned) return null;
+    const tokens = cleaned.split(' ');
+    const list = [];
+    for (const t of tokens) {
+      const m = t.match(/^(\d+)(?:\^(\d+))?$/);
+      if (!m) return null;
+      const base = Number(m[1]);
+      const exp = m[2] ? Number(m[2]) : 1;
+      if (!Number.isSafeInteger(base) || !Number.isSafeInteger(exp) || base < 2 || exp < 1 || exp > 30) return null;
+      if (!checkPrime(base)) return { error: `${base} は素数ではありません！素数で攻撃しよう！` };
+      for (let i = 0; i < exp; i++) list.push(base);
+    }
+    return { primes: list };
+  }
+
+  // ==================== 5. 画面遷移＆HUD更新 ====================
+  let battleTimerId = null;
+
+  window.switchView = function(viewName) {
+    if (battleTimerId && viewName !== 'battle') {
+      clearInterval(battleTimerId);
+      battleTimerId = null;
+    }
+    ['home', 'battle', 'raid', 'gacha', 'dex', 'settings'].forEach(v => {
+      document.getElementById('view-' + v).classList.toggle('hidden', v !== viewName);
+    });
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+
+    if (viewName === 'battle') startBattleMode();
+    if (viewName === 'raid') spawnRaidBoss();
+    if (viewName === 'gacha') renderGachaView();
+    if (viewName === 'dex') renderDexView();
+    updateHud();
+  };
+
+  window.stopBattleAndHome = function() {
+    if (battleTimerId) {
+      clearInterval(battleTimerId);
+      battleTimerId = null;
+    }
+    switchView('home');
+  };
+
+  function updateHud() {
+    document.getElementById('hudPoints').textContent = state.points.toLocaleString();
+    const ownedCount = Object.keys(state.owned).filter(k => state.owned[k] > 0).length;
+    document.getElementById('hudDexCount').textContent = ownedCount;
+    document.getElementById('soundToggleBtn').textContent = state.soundOn ? '🔊 SE: ON' : '🔇 SE: OFF';
+    const gp = document.getElementById('gachaPoints');
+    if (gp) gp.textContent = state.points.toLocaleString();
+  }
+
+  const USAGI_TIPS = [
+    'エマープ素数は「13と31」みたいに逆順にしても別の素数になるペアだよ！毎時ローテーションをチェックしてね！',
+    '回文素数は「101」「131」「757」みたいに左右対称の美しい素数だよ！',
+    'メルセンヌ素数は1000以下に「3, 7, 31, 127」の4体しかいない超激レア素数なんだ！',
+    '7〜8桁レイドバトルは、まず2や3や5でどんどん割って数を小さくするのがコツだよ！',
+    '獲得ポイントは「正の約数の個数 ＋ 桁数」で決まるよ！約数が多い合成数ほど高得点！'
+  ];
+  window.speakUsagi = function() {
+    playTone(660, 'sine', 0.08, 0.12);
+    const msg = USAGI_TIPS[Math.floor(Math.random() * USAGI_TIPS.length)];
+    document.getElementById('usagiMessage').textContent = msg;
+  };
+
+  // ==================== 6. 1時間ローテーションUIのリアルタイム更新 ====================
+  function renderHourlyPickup() {
+    const { current, next, next2, countdownText } = getCurrentPickupState();
+
+    // ホーム画面カード
+    const homeCard = document.getElementById('homePickupCard');
+    homeCard.className = `rounded-3xl p-4 sm:p-5 shadow-2xl border-2 transition-all ${current.bgClass}`;
+    document.getElementById('homePickupTimer').textContent = `次の切替(${next.shortName})まであと ${countdownText}`;
+    document.getElementById('homePickupIcon').textContent = current.icon;
+    document.getElementById('homePickupTitle').textContent = `${current.title}開催中！`;
+    document.getElementById('homePickupDesc').textContent = current.mathDesc;
+
+    const badgesHtml = current.targets.map(p => {
+      const has = (state.owned[p] || 0) > 0;
+      return `<span class="px-2 py-0.5 rounded-lg text-xs font-black tabular-nums ${has ? 'bg-emerald-400 text-slate-950' : 'bg-white/20 text-white'}">${p}${has ? '✓' : ''}</span>`;
+    }).join('');
+    document.getElementById('homePickupBadges').innerHTML = badgesHtml;
+
+    document.getElementById('homeScheduleList').innerHTML = `
+      <div class="bg-amber-400/25 border border-amber-300/60 rounded-xl px-2.5 py-1.5 flex justify-between items-center">
+        <span class="font-black text-amber-200">現在開催中</span>
+        <span class="font-black text-white">${current.icon} ${current.shortName}</span>
+      </div>
+      <div class="bg-white/10 rounded-xl px-2.5 py-1.5 flex justify-between items-center">
+        <span class="text-indigo-200 font-bold">1時間後</span>
+        <span class="font-extrabold text-white">${next.icon} ${next.shortName}</span>
+      </div>
+      <div class="bg-white/10 rounded-xl px-2.5 py-1.5 flex justify-between items-center">
+        <span class="text-indigo-200 font-bold">2時間後</span>
+        <span class="font-extrabold text-white">${next2.icon} ${next2.shortName}</span>
+      </div>
+    `;
+
+    // ガチャ画面バナー
+    const gBox = document.getElementById('gachaBannerBox');
+    if (gBox) {
+      gBox.className = `rounded-3xl p-5 text-white shadow-xl mb-4 border-2 transition-all ${current.bgClass}`;
+      document.getElementById('gachaTimer').textContent = `次のピックアップ(${next.shortName})まであと ${countdownText}`;
+      document.getElementById('gachaBannerIcon').textContent = current.icon;
+      document.getElementById('gachaBannerTitle').textContent = current.title;
+      document.getElementById('gachaBannerMathDesc').textContent = current.mathDesc;
+      document.getElementById('gachaTargetCount').textContent = `対象全${current.targets.length}種`;
+      document.getElementById('gachaTargetList').innerHTML = badgesHtml;
+      document.getElementById('gachaScheduleRow').innerHTML = `
+        <div class="bg-amber-400 text-slate-950 rounded-lg p-1.5 font-black">
+          <div class="text-[10px]">NOW</div>
+          <div>${current.icon} ${current.shortName}</div>
+        </div>
+        <div class="bg-black/30 rounded-lg p-1.5 font-bold">
+          <div class="text-[10px] text-white/70">+1時間後</div>
+          <div>${next.icon} ${next.shortName}</div>
+        </div>
+        <div class="bg-black/30 rounded-lg p-1.5 font-bold">
+          <div class="text-[10px] text-white/70">+2時間後</div>
+          <div>${next2.icon} ${next2.shortName}</div>
+        </div>
+      `;
+    }
+  }
+
+  // ==================== 7. 通常素因数分解バトル ====================
+  let battleDiff = 'easy';
+  let battleOrig = 12;
+  let battleCur = 12;
+  let battleCombo = 0;
+  let battleTimeLeft = 60.0;
+  let battleSteps = [];
+
+  window.setBattleDiff = function(diff) {
+    battleDiff = diff;
+    ['easy', 'normal', 'hard'].forEach(d => {
+      const btn = document.getElementById('diff-' + d);
+      btn.className = d === diff
+        ? 'px-3 py-1.5 rounded-xl text-xs font-black border-2 border-indigo-600 bg-indigo-600 text-white'
+        : 'px-3 py-1.5 rounded-xl text-xs font-black border-2 border-slate-200 bg-slate-100 text-slate-600';
+    });
+    nextBattleTarget();
+  };
+
+  function generateBattleComposite(diff) {
+    const pools = {
+      easy:   { primes: [2, 3, 5, 7, 11, 13], min: 12, max: 400 },
+      normal: { primes: [2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31], min: 120, max: 4500 },
+      hard:   { primes: [2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47, 53], min: 1500, max: 65000 }
+    };
+    const cfg = pools[diff];
+    for (let attempt = 0; attempt < 100; attempt++) {
+      let n = 1;
+      const count = diff === 'easy' ? 3 : (diff === 'normal' ? 4 : 5);
+      for (let i = 0; i < count; i++) {
+        const p = cfg.primes[Math.floor(Math.random() * cfg.primes.length)];
+        if (n * p <= cfg.max) n *= p;
+      }
+      if (n >= cfg.min && n <= cfg.max && !checkPrime(n)) return n;
+    }
+    return 360;
+  }
+
+  function nextBattleTarget() {
+    battleOrig = generateBattleComposite(battleDiff);
+    battleCur = battleOrig;
+    battleSteps = [];
+    renderBattleUI();
+  }
+
+  function renderBattleUI() {
+    document.getElementById('battleCurrentNum').textContent = battleCur.toLocaleString();
+    document.getElementById('battleCombo').textContent = `${battleCombo} COMBO`;
+    document.getElementById('battleEstReward').textContent = `+${calcPoints(battleOrig)} pt`;
+    document.getElementById('battleHistory').textContent = battleSteps.length
+      ? `${battleOrig.toLocaleString()} ÷ (${battleSteps.join(' × ')}) = ${battleCur.toLocaleString()}`
+      : '素因数で割って 1 にしよう！';
+
+    // クイックボタン（2〜31）
+    const quickList = [2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31];
+    document.getElementById('battleQuickPrimes').innerHTML = quickList.map(p => `
+      <button type="button" onclick="attackBattleWithPrimes([${p}])" class="bg-indigo-100 hover:bg-indigo-600 hover:text-white text-indigo-900 font-black py-2 rounded-xl text-sm border border-indigo-300 transition active:scale-95">
+        ${p}
+      </button>
+    `).join('');
+
+    // 手持ちそすうさぎデッキ
+    const ownedList = Object.keys(state.owned).map(Number).filter(p => state.owned[p] > 0).sort((a, b) => a - b);
+    document.getElementById('battleDeckChips').innerHTML = ownedList.map(p => `
+      <button type="button" onclick="attackBattleWithPrimes([${p}])" class="bg-white hover:bg-purple-600 hover:text-white text-purple-900 border border-purple-300 px-2.5 py-1 rounded-lg text-xs font-black shadow-sm transition">
+        🐰 ${p}
+      </button>
+    `).join('');
+  }
+
+  window.attackBattleWithPrimes = function(primes) {
+    if (battleTimeLeft <= 0) return;
+    const fb = document.getElementById('battleFeedback');
+    let temp = battleCur;
+    for (const p of primes) {
+      if (temp % p !== 0) {
+        sfxMiss();
+        battleCombo = 0;
+        renderBattleUI();
+        fb.className = 'mt-3 p-3 rounded-xl text-sm font-bold bg-rose-50 text-rose-700 border border-rose-300';
+        fb.textContent = `❌ ${battleCur.toLocaleString()} は ${p} で割り切れません！（コンボリセット）`;
+        fb.classList.remove('hidden');
+        return;
+      }
+      temp = Math.floor(temp / p);
+    }
+
+    sfxHit();
+    battleCur = temp;
+    battleSteps.push(...primes);
+    const box = document.getElementById('battleTargetBox');
+    box.classList.remove('animate-hit');
+    void box.offsetWidth;
+    box.classList.add('animate-hit');
+
+    if (battleCur === 1) {
+      sfxVictory();
+      battleCombo++;
+      const basePt = calcPoints(battleOrig);
+      const comboBonus = Math.min(20, battleCombo * 2);
+      const totalPt = basePt + comboBonus;
+      state.points += totalPt;
+      battleTimeLeft = Math.min(99, battleTimeLeft + 3.0);
+      saveState();
+      updateHud();
+
+      fb.className = 'mt-3 p-3 rounded-xl text-sm font-bold bg-emerald-50 text-emerald-700 border border-emerald-300';
+      fb.textContent = `🎉 撃破！ ${battleOrig.toLocaleString()} を完全分解！ +${totalPt} pt（基本${basePt} + コンボ${comboBonus}）＆ 残り時間+3秒！`;
+      fb.classList.remove('hidden');
+      nextBattleTarget();
+    } else {
+      fb.classList.add('hidden');
+      renderBattleUI();
+    }
+  };
+
+  window.attackBattleCustom = function() {
+    const inp = document.getElementById('battleCustomInput');
+    const parsed = parseFactorInput(inp.value);
+    const fb = document.getElementById('battleFeedback');
+    if (!parsed || parsed.error) {
+      sfxMiss();
+      fb.className = 'mt-3 p-3 rounded-xl text-sm font-bold bg-rose-50 text-rose-700 border border-rose-300';
+      fb.textContent = parsed?.error || '❌ 2以上の素数を入力してください。';
+      fb.classList.remove('hidden');
+      return;
+    }
+    inp.value = '';
+    attackBattleWithPrimes(parsed.primes);
+  };
+
+  window.skipBattleTarget = function() {
+    battleCombo = 0;
+    document.getElementById('battleFeedback').classList.add('hidden');
+    nextBattleTarget();
+  };
+
+  function startBattleMode() {
+    if (battleTimerId) clearInterval(battleTimerId);
+    battleTimeLeft = 60.0;
+    battleCombo = 0;
+    document.getElementById('battleFeedback').classList.add('hidden');
+    setBattleDiff(battleDiff);
+    battleTimerId = setInterval(() => {
+      battleTimeLeft = Math.max(0, battleTimeLeft - 0.1);
+      document.getElementById('battleTimer').textContent = `${battleTimeLeft.toFixed(1)}s`;
+      if (battleTimeLeft <= 0) {
+        clearInterval(battleTimerId);
+        battleTimerId = null;
+        sfxVictory();
+        const fb = document.getElementById('battleFeedback');
+        fb.className = 'mt-3 p-3 rounded-xl text-sm font-bold bg-amber-50 text-amber-800 border border-amber-300';
+        fb.textContent = '⏰ タイムアップ！ホームに戻るか、難易度ボタンを押すと再スタートできます！';
+        fb.classList.remove('hidden');
+      }
+    }, 100);
+  }
+
+  // ==================== 8. 巨大合成数レイドバトル（7〜8桁） ====================
+  const RAID_BOSS_NAMES = [
+    '🐉 千万級アビス・コンポジット',
+    '🦁 八桁の超巨大合成獣キメラ',
+    '🤖 メガトン素因数タイタン',
+    '👑 リーマン宮殿の巨大守護神'
+  ];
+  let raidOrig = 12345678;
+  let raidCur = 12345678;
+  let raidTurns = 18;
+  let raidLog = [];
+
+  function generate7or8DigitComposite() {
+    // 1,000,000 〜 99,999,999（7桁〜8桁）で手持ち素数と相性が良い合成数を生成
+    const small = [2, 2, 2, 3, 3, 5, 5, 7, 11, 13];
+    const ownedPool = Object.keys(state.owned).map(Number).filter(p => state.owned[p] > 0 && p <= 97);
+    const mid = ownedPool.length >= 4 ? ownedPool : [17, 19, 23, 29, 31, 37, 41, 43, 47];
+
+    for (let attempt = 0; attempt < 250; attempt++) {
+      let n = 1;
+      const smallCnt = 5 + Math.floor(Math.random() * 6);
+      for (let i = 0; i < smallCnt; i++) {
+        const p = small[Math.floor(Math.random() * small.length)];
+        if (n * p <= 99999999) n *= p;
+      }
+      let guard = 0;
+      while (n < 1000000 && guard < 25) {
+        guard++;
+        const p = mid[Math.floor(Math.random() * mid.length)];
+        if (n * p <= 99999999) n *= p;
+        else {
+          const s = small[Math.floor(Math.random() * small.length)];
+          if (n * s <= 99999999) n *= s;
+        }
+      }
+      if (n >= 1000000 && n <= 99999999 && !checkPrime(n)) return n;
+    }
+    return 14515200; // 2^9 * 3^4 * 5^2 * 7 * 2 (8桁)
+  }
+
+  window.spawnRaidBoss = function() {
+    raidOrig = generate7or8DigitComposite();
+    raidCur = raidOrig;
+    const totalFactors = primeFactorize(raidOrig).length;
+    raidTurns = Math.max(12, totalFactors + 5);
+    raidLog = [];
+    document.getElementById('raidBossName').textContent = RAID_BOSS_NAMES[Math.floor(Math.random() * RAID_BOSS_NAMES.length)];
+    document.getElementById('raidHintText').textContent = 'スキャンボタンを押すと割り切れる素数のヒントがわかるよ！';
+    document.getElementById('raidFeedback').classList.add('hidden');
+    renderRaidUI();
+  };
+
+  function renderRaidUI() {
+    document.getElementById('raidCurrentNum').textContent = raidCur.toLocaleString();
+    document.getElementById('raidDigitsTag').textContent = `${String(raidCur).length}桁`;
+    const pct = raidCur === 1 ? 0 : Math.max(5, Math.round((Math.log(raidCur) / Math.log(raidOrig)) * 100));
+    document.getElementById('raidHpBar').style.width = `${pct}%`;
+    document.getElementById('raidTurns').textContent = raidTurns;
+
+    // 7〜8桁レイド報酬は基本ポイント（約数の個数＋桁数）× 3倍の特別ボーナス
+    const reward = calcPoints(raidOrig) * 3;
+    document.getElementById('raidRewardEst').textContent = `+${reward} pt`;
+    document.getElementById('raidFactorLog').textContent = raidLog.length
+      ? `分解ログ: ${raidLog.join(' × ')}`
+      : '';
+
+    // 手持ちそすうさぎ援護デッキ
+    const ownedList = Object.keys(state.owned).map(Number).filter(p => state.owned[p] > 0).sort((a, b) => a - b);
+    document.getElementById('raidAllyDeck').innerHTML = ownedList.map(p => {
+      const canDivide = raidCur > 1 && raidCur % p === 0;
+      return `
+        <button type="button" onclick="attackRaidWithPrimes([${p}])" class="px-2.5 py-1.5 rounded-xl text-xs font-black border transition active:scale-95 ${canDivide ? 'bg-amber-300 border-amber-500 text-slate-950 shadow-sm' : 'bg-white border-indigo-200 text-indigo-900 hover:bg-indigo-100'}">
+          🐰 ${p}${canDivide ? '✨' : ''}
+        </button>
+      `;
+    }).join('');
+  }
+
+  window.scanRaidHint = function() {
+    if (raidCur <= 1) return;
+    playTone(880, 'sine', 0.1, 0.12);
+    const fs = primeFactorize(raidCur);
+    const smallest = fs[0];
+    const largest = fs[fs.length - 1];
+    let ruleTip = '';
+    if (raidCur % 2 === 0) ruleTip = '偶数なので「2」で割り切れます！';
+    else if (raidCur % 5 === 0) ruleTip = '一の位が5なので「5」で割り切れます！';
+    else if (raidCur % 3 === 0) ruleTip = '各位の和が3の倍数なので「3」で割り切れます！';
+    else ruleTip = `最小の素因数は「${smallest}」です！`;
+
+    document.getElementById('raidHintText').innerHTML =
+      `💡 <strong>${ruleTip}</strong>（このボスには最大素因数 <strong>${largest}</strong> も潜んでいます！）`;
+  };
+
+  window.attackRaidWithPrimes = function(primes) {
+    if (raidCur <= 1 || raidTurns <= 0) return;
+    const fb = document.getElementById('raidFeedback');
+    let temp = raidCur;
+    for (const p of primes) {
+      if (temp % p !== 0) {
+        sfxMiss();
+        raidTurns--;
+        renderRaidUI();
+        if (raidTurns <= 0) {
+          fb.className = 'mt-3 p-3 rounded-xl text-sm font-bold bg-rose-50 text-rose-700 border border-rose-300';
+          fb.textContent = `💀 攻撃回数切れ！ボスに逃げられました（残り ${raidCur.toLocaleString()}）... 次のボスが現れます！`;
+          fb.classList.remove('hidden');
+          setTimeout(spawnRaidBoss, 1800);
+        } else {
+          fb.className = 'mt-3 p-3 rounded-xl text-sm font-bold bg-rose-50 text-rose-700 border border-rose-300';
+          fb.textContent = `🛡️ 弾かれた！ ${raidCur.toLocaleString()} は ${p} で割り切れません（残り攻撃回数 ${raidTurns} 回）`;
+          fb.classList.remove('hidden');
+        }
+        return;
+      }
+      temp = Math.floor(temp / p);
+    }
+
+    sfxHit();
+    raidCur = temp;
+    raidTurns--;
+    raidLog.push(...primes);
+
+    const arena = document.getElementById('raidArenaBox');
+    arena.classList.remove('animate-hit');
+    void arena.offsetWidth;
+    arena.classList.add('animate-hit');
+
+    if (raidCur === 1) {
+      sfxVictory();
+      const reward = calcPoints(raidOrig) * 3;
+      state.points += reward;
+      saveState();
+      updateHud();
+      renderRaidUI();
+
+      fb.className = 'mt-3 p-3 rounded-xl text-sm font-bold bg-emerald-50 text-emerald-700 border border-emerald-300';
+      fb.textContent = `🏆 巨大合成数（${raidOrig.toLocaleString()}）を完全討伐！！ +${reward} pt 獲得！次のボスが出現します...`;
+      fb.classList.remove('hidden');
+      setTimeout(spawnRaidBoss, 2000);
+    } else if (raidTurns <= 0) {
+      renderRaidUI();
+      fb.className = 'mt-3 p-3 rounded-xl text-sm font-bold bg-rose-50 text-rose-700 border border-rose-300';
+      fb.textContent = `💀 攻撃回数切れ！残り ${raidCur.toLocaleString()} で逃げられました... 再挑戦！`;
+      fb.classList.remove('hidden');
+      setTimeout(spawnRaidBoss, 1800);
+    } else {
+      renderRaidUI();
+      const dmg = primes.reduce((a, b) => a * b, 1);
+      fb.className = 'mt-3 p-3 rounded-xl text-sm font-bold bg-indigo-50 text-indigo-800 border border-indigo-300';
+      fb.textContent = `⚔️ 会心の一撃！ ${dmg.toLocaleString()} で割り切って残り ${raidCur.toLocaleString()} に削った！`;
+      fb.classList.remove('hidden');
+    }
+  };
+
+  window.attackRaidCustom = function() {
+    const inp = document.getElementById('raidCustomInput');
+    const parsed = parseFactorInput(inp.value);
+    const fb = document.getElementById('raidFeedback');
+    if (!parsed || parsed.error) {
+      sfxMiss();
+      fb.className = 'mt-3 p-3 rounded-xl text-sm font-bold bg-rose-50 text-rose-700 border border-rose-300';
+      fb.textContent = parsed?.error || '❌ 素数または累乗の積（例: 2^4 や 3 × 5）を入力してください。';
+      fb.classList.remove('hidden');
+      return;
+    }
+    inp.value = '';
+    attackRaidWithPrimes(parsed.primes);
+  };
+
+  // ==================== 9. 1時間ローテーション・ピックアップガチャ ====================
+  function renderGachaView() {
+    renderHourlyPickup();
+    updateHud();
+    document.getElementById('btnPull1').disabled = state.points < 100;
+    document.getElementById('btnPull10').disabled = state.points < 900;
+  }
+
+  function drawOneFromPickup() {
+    const { current } = getCurrentPickupState();
+    const baseWeights = { N: 40, R: 30, SR: 18, UR: 9, LR: 3 };
+
+    let totalW = 0;
+    const weights = PRIMES.map(item => {
+      let w = baseWeights[item.rarity] || 10;
+      if (current.isTarget(item)) {
+        w *= current.weightBoost;
+      }
+      totalW += w;
+      return w;
+    });
+
+    let r = Math.random() * totalW;
+    for (let i = 0; i < PRIMES.length; i++) {
+      if (r < weights[i]) return PRIMES[i];
+      r -= weights[i];
+    }
+    return PRIMES[0];
+  }
+
+  window.pullGacha = function(times) {
+    const cost = times === 10 ? 900 : 100;
+    if (state.points < cost) return;
+
+    state.points -= cost;
+    const { current } = getCurrentPickupState();
+    const results = [];
+    let hasHighRare = false;
+
+    for (let i = 0; i < times; i++) {
+      const item = drawOneFromPickup();
+      const prev = state.owned[item.p] || 0;
+      state.owned[item.p] = prev + 1;
+      const isPickup = current.isTarget(item);
+      if (item.rarity === 'LR' || item.rarity === 'UR' || isPickup) hasHighRare = true;
+      results.push({ item, isNew: prev === 0, count: prev + 1, isPickup });
+    }
+
+    saveState();
+    sfxGacha(hasHighRare);
+    renderGachaView();
+    renderHourlyPickup();
+
+    // 結果モーダル表示
+    document.getElementById('modalPickupBadge').textContent = `${current.icon} ${current.shortName}PU中`;
+    const grid = document.getElementById('modalResultGrid');
+    grid.innerHTML = results.map((res, idx) => {
+      const { item, isNew, count, isPickup } = res;
+      let tag = '';
+      if (item.isMersenne) tag = '⚡メルセンヌ';
+      else if (item.isEmirp) tag = `🔄↔${item.emirpPartner}`;
+      else if (item.isPalindrome) tag = '🪞回文';
+      else if (item.isTwin) tag = '👯双子';
+
+      return `
+        <div style="animation-delay:${idx * 0.05}s" class="animate-pop rounded-2xl p-2.5 border-2 bg-white text-center flex flex-col items-center justify-between border-${item.rarity}">
+          <div class="w-full flex items-center justify-between gap-1">
+            <span class="rarity-${item.rarity} text-[10px] font-black px-1.5 py-0.5 rounded">${item.rarity}</span>
+            ${isPickup ? '<span class="bg-amber-400 text-slate-950 text-[9px] font-black px-1.5 py-0.5 rounded">PU!</span>' : ''}
+          </div>
+          <div class="w-16 h-16 my-1">${createUsagiSvg(item.p, item, false)}</div>
+          <div class="text-lg font-black text-slate-900 leading-none">${item.p}</div>
+          <div class="text-[10px] font-black mt-1 ${isNew ? 'text-rose-600' : 'text-slate-400'}">
+            ${isNew ? '✨ NEW!' : `所持数 ×${count}`}
+          </div>
+          ${tag ? `<div class="text-[9px] font-extrabold bg-slate-100 text-slate-700 px-1.5 py-0.5 rounded mt-1">${tag}</div>` : ''}
+        </div>
+      `;
+    }).join('');
+
+    document.getElementById('gachaModal').classList.remove('hidden');
+  };
+
+  window.closeGachaModal = function() {
+    document.getElementById('gachaModal').classList.add('hidden');
+  };
+
+  // ==================== 10. そすうさぎ図鑑（全168種） ====================
+  let currentDexFilter = 'ALL';
+
+  document.getElementById('dexFilterBar').addEventListener('click', e => {
+    const btn = e.target.closest('.dex-filter-btn');
+    if (!btn) return;
+    currentDexFilter = btn.dataset.filter;
+    document.querySelectorAll('.dex-filter-btn').forEach(b => {
+      b.classList.toggle('ring-2', b === btn);
+      b.classList.toggle('ring-indigo-600', b === btn);
+    });
+    renderDexView();
+  });
+
+  function renderDexView() {
+    const ownedCount = Object.keys(state.owned).filter(k => state.owned[k] > 0).length;
+    document.getElementById('dexProgressText').textContent = `${ownedCount} / ${PRIMES.length}`;
+    document.getElementById('dexPercentText').textContent = ((ownedCount / PRIMES.length) * 100).toFixed(1);
+
+    const list = PRIMES.filter(item => {
+      const has = (state.owned[item.p] || 0) > 0;
+      if (currentDexFilter === 'OWNED') return has;
+      if (currentDexFilter === 'UNOWNED') return !has;
+      if (currentDexFilter === 'EMIRP') return item.isEmirp;
+      if (currentDexFilter === 'PALINDROME') return item.isPalindrome;
+      if (currentDexFilter === 'MERSENNE') return item.isMersenne;
+      if (currentDexFilter === 'TWIN') return item.isTwin;
+      return true;
+    });
+
+    document.getElementById('dexGrid').innerHTML = list.map(item => {
+      const count = state.owned[item.p] || 0;
+      const locked = count === 0;
+      let badges = [];
+      if (item.isMersenne) badges.push('⚡メルセンヌ');
+      if (item.isEmirp) badges.push(`🔄↔${item.emirpPartner}`);
+      if (item.isPalindrome) badges.push('🪞回文');
+      if (item.isTwin) badges.push('👯双子');
+
+      return `
+        <div onclick="openDexDetail(${item.p})" class="cursor-pointer rounded-2xl p-2.5 border-2 text-center transition hover:-translate-y-0.5 ${locked ? 'bg-slate-100 border-dashed border-slate-300 opacity-65' : 'bg-white border-' + item.rarity}">
+          <div class="flex items-center justify-between">
+            <span class="rarity-${item.rarity} text-[10px] font-black px-1.5 py-0.5 rounded">${item.rarity}</span>
+            <span class="text-[10px] font-bold text-slate-400">${locked ? '未発見' : '×' + count}</span>
+          </div>
+          <div class="w-16 h-16 mx-auto my-1">${createUsagiSvg(item.p, item, locked)}</div>
+          <div class="text-base font-black ${locked ? 'text-slate-400' : 'text-slate-800'}">${locked ? '？？？' : item.p}</div>
+          <div class="text-[9px] font-extrabold text-indigo-700 truncate mt-0.5 min-h-[14px]">
+            ${badges.slice(0, 1).join('')}
+          </div>
+        </div>
+      `;
+    }).join('');
+  }
+
+  window.openDexDetail = function(p) {
+    const item = PRIME_MAP[p];
+    const count = state.owned[p] || 0;
+    const locked = count === 0;
+    const traits = [];
+    if (item.isMersenne) traits.push(`⚡ メルセンヌ素数（2^${Math.round(Math.log2(p + 1))} - 1 の形）`);
+    if (item.isEmirp) traits.push(`🔄 エマープ素数（逆順の ${item.emirpPartner} も素数）`);
+    if (item.isPalindrome) traits.push('🪞 回文素数（左右対称の数字列）');
+    if (item.isTwin) traits.push('👯 双子素数（差が2の素数ペアが存在）');
+    if (item.isSophieGermain) traits.push(`🛡️ ソフィー・ジェルマン素数（2p+1 = ${2 * p + 1} も素数）`);
+    if (traits.length === 0) traits.push('✨ 1と自分自身でしか割り切れない孤高の素数');
+
+    document.getElementById('dexDetailContent').innerHTML = `
+      <div class="inline-block rarity-${item.rarity} text-xs font-black px-3 py-1 rounded-full mb-2">レア度：${item.rarity}</div>
+      <div class="w-28 h-28 mx-auto my-2">${createUsagiSvg(p, item, locked)}</div>
+      <div class="text-3xl font-black text-slate-900 mb-1">${locked ? '未発見のそすうさぎ' : `素数 ${p}`}</div>
+      <div class="text-xs font-bold text-slate-500 mb-3">所持数：${count} 体</div>
+      <div class="bg-slate-50 rounded-2xl p-3 text-left border border-slate-200 space-y-1.5 text-xs font-bold text-slate-700">
+        <div class="text-indigo-700 font-black">🔍 数学的特徴</div>
+        ${traits.map(t => `<div>${t}</div>`).join('')}
+      </div>
+    `;
+    document.getElementById('dexDetailModal').classList.remove('hidden');
+  };
+
+  // ==================== 11. データリセット ====================
+  let resetPending = false;
+  window.handleResetData = function() {
+    const btn = document.getElementById('resetConfirmBtn');
+    if (!resetPending) {
+      resetPending = true;
+      btn.textContent = '本当に初期化しますか？（もう一度押すと確定）';
+      btn.classList.replace('bg-rose-600', 'bg-amber-600');
+      setTimeout(() => {
+        resetPending = false;
+        btn.textContent = 'データを初期化する';
+        btn.classList.replace('bg-amber-600', 'bg-rose-600');
+      }, 4000);
+      return;
+    }
+    state = { points: 300, owned: { 2: 1, 3: 1, 5: 1 }, soundOn: state.soundOn };
+    saveState();
+    resetPending = false;
+    btn.textContent = '✅ 初期化しました！';
+    updateHud();
+    renderHourlyPickup();
+  };
+
+  // ==================== 12. 初期化起動 ====================
+  loadState();
+  document.getElementById('homeUsagiSvg').innerHTML = createUsagiSvg(2, PRIME_MAP[2], false);
+  updateHud();
+  renderHourlyPickup();
+  setInterval(renderHourlyPickup, 1000);
+})();
+</script>
+</body>
+</html>
