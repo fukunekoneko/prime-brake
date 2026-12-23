@@ -1,9 +1,212 @@
+
+Gemini との会話
+このｈｔｍｌをもとに答えを入力する部分で、テンキー入力のように１２３４５６７８９✕＾のようなボタンを入力して式を作れるようにしてください。また、素因数分解をしたらその約数の分ポイントがたまって、そのポイントで素数ガチャを引けるようにしてください。２が二回出たりしたら２＾２になり進化するようにして、図鑑でゲットした数を見れるようにしてください。そしてデータを保存できるセーブコードを作り、そのセーブコードを読み込むと、別のデバイスでも同じアカウントを開けるようにしてください。またそのコードをｈｔｍｌファイルにしてください
+
+ご要望の機能をすべて組み込んだHTMLファイルを作成しました。
+
+HTML のアイコン
+prime_factorization_gacha
+ HTML 
+追加・強化した機能
+テンキー式ボタン入力
+
+メインモード・修行モードの両方に、0〜9・×・^・⌫ 1字消す・クリア・答え合わせ を備えた専用テンキーを配置しました。キーボード入力との併用も可能です。
+
+約数ポイントの獲得
+
+素因数分解に正解すると、その数の約数の個数（例：
+12
+=
+2
+2
+×
+3
+12=2 
+2
+ ×3 なら 
+(
+2
++
+1
+)
+×
+(
+1
++
+1
+)
+=
+6
+ pt
+(2+1)×(1+1)=6 pt）が加算されます。問題表示欄に獲得予定ポイントも表示されます。
+
+素数ガチャ＆進化システム
+
+貯めたポイントで「1回引く（10 pt）」「10連ガチャ（90 pt）」を回せます（2〜97までの全25種類の素数がレアリティ別の確率で排出）。
+
+同じ素数を引くたびに指数が増えて進化（
+2
+→
+2
+2
+→
+2
+3
+…
+2→2 
+2
+ →2 
+3
+ …）します。
+
+素数図鑑
+
+獲得した素数の一覧、現在の進化段階（累乗表記）、累計獲得数、コンプリート率を確認できます。
+
+セーブコードによるデータ引き継ぎ
+
+「セーブ/引継ぎ」タブから、進行状況・ポイント・図鑑データをまとめた PRIME-... 形式のセーブコードをワンクリックでコピーできます。別の端末やブラウザでそのコードを貼り付けて読み込むと、同じ状態から続きを遊べます（既存の進行状況データがある場合は初回起動時に自動で引き継がれます）。
+
+１０００までの素数すべてが出るようにして、２の累乗ごとにレア度が上がっていくようにしてください。例えば２はノーマルで、４以下２より上の
+
+Your HTML file is ready
+
+HTML のアイコン
+prime_factorization_gacha_v2
+ HTML 
+1000以下の全168個の素数が排出されるようにし、
+2
+k
+2 
+k
+  の区間ごとにレア度が10段階で上がるようにアップデートしました。
+
+主な変更点
+1000以下の全168素数を実装
+
+最小の 2 から最大の 997 まで、1000以下の素数すべてがガチャと図鑑に登場します。
+
+2の累乗（
+2
+1
+∼
+2
+10
+2 
+1
+ ∼2 
+10
+ ）ごとの10段階レアリティ
+
+N（
+2
+2 以下）：2
+
+R（
+2
+2 超 ～ 
+4
+4 以下）：3
+
+R+（
+4
+4 超 ～ 
+8
+8 以下）：5, 7
+
+SR（
+8
+8 超 ～ 
+16
+16 以下）：11, 13
+
+SR+（
+16
+16 超 ～ 
+32
+32 以下）：17 ～ 31
+
+SSR（
+32
+32 超 ～ 
+64
+64 以下）：37 ～ 61
+
+UR（
+64
+64 超 ～ 
+128
+128 以下）：67 ～ 127
+
+LR（
+128
+128 超 ～ 
+256
+256 以下）：131 ～ 251
+
+MR（
+256
+256 超 ～ 
+512
+512 以下）：257 ～ 509
+
+GR（
+512
+512 超 ～ 
+1000
+1000 以下）：521 ～ 997
+
+排出率テーブル＆図鑑フィルターの追加
+
+ガチャ画面の折りたたみから各レア度帯の合計排出確率を確認できます。
+
+素数図鑑に「レア度別」「発見済み・進化済み・未発見」の絞り込みフィルターを追加し、168種類でも探しやすくしました。
+
+問題の答えを入力しても、答え合わせがされず、正解か不正解かがわかりません。また、スタートは２からにして、素数の場合のために素数と回答するボタンも作ってください。あと、ガチャのところで、排出確率表を確認することができません。ガチャの時は盛り上がるような演出を作ってください。あとは答えはテンキー式でしか入力できないようにして、入力バーはなくして下さい。
+
+Your HTML file is ready
+
+HTML のアイコン
+prime_factorization_gacha_v3
+ HTML 
+ご指摘いただいた不具合の修正と新機能の実装を行ったHTMLファイルを作成しました。
+
+主な修正・追加内容
+答え合わせの不具合修正＆テンキー専用化
+
+キーボード入力用の <input> 入力バーを完全に廃止し、画面上のテンキーボタンだけで式を組み立てる専用ディスプレイ方式に変更しました。
+
+「答え合わせ」ボタンを押すと確実に正誤判定が行われ、正解・不正解のメッセージと獲得ポイントが表示されます。
+
+2からスタート＆「素数！」ボタンの追加
+
+初期の問題番号を 2 からスタートするように変更しました（過去のセーブデータで 1 だった場合も自動的に 2 に補正されます）。
+
+テンキー内に緑色の 「素数！」 ボタンを追加しました。問題が素数だと思ったら、数字を入力せずにこのボタン1つで即回答できます（合成数のときに押すと不正解になります）。
+
+ガチャ排出確率表の常時表示
+
+素数ガチャ画面の下部に 「2の累乗別レア度＆排出確率表」 を最初から開いた状態で表示するようにしました（ボタンで閉じることもできます）。
+
+ガチャ召喚演出の追加
+
+ガチャを引くと全画面の召喚魔方陣演出が発生します。排出される最高レア度に応じて、青（通常）→ 金（SSR以上確定）→ 虹色＆王冠（LR以上確定）へと色とメッセージが昇格し、フラッシュ演出とともにカードが回転しながら登場します。
+
+
+
+
+
+
+
+Gemini は AI であり、不正確な情報を表示することがあります。
+
+分析しています
 <!DOCTYPE html>
 <html lang="ja">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>素因数分解チャレンジ＆素数ガチャ（1000まで対応版）</title>
+<title>素因数分解チャレンジ＆素数ガチャ</title>
 <style>
 :root{
   --bg:#f4f6fb;--card:#fff;--ink:#182238;--muted:#64718a;
@@ -32,15 +235,16 @@ button:active{transform:scale(.98)}
 button.secondary{background:var(--accent2);color:var(--accent)}
 button.gold{background:linear-gradient(135deg,#f59e0b,#d97706);color:#fff;box-shadow:0 4px 12px #d9770633}
 button.purple{background:linear-gradient(135deg,#8b5cf6,#6d28d9);color:#fff;box-shadow:0 4px 12px #6d28d933}
+button.emerald{background:linear-gradient(135deg,#10b981,#059669);color:#fff;box-shadow:0 4px 12px #05966933}
 button:disabled{opacity:.45;cursor:not-allowed;transform:none}
 .actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}
-.number{font-size:clamp(2.8rem,10vw,4.5rem);font-weight:800;text-align:center;letter-spacing:.02em;margin:10px 0 16px;color:var(--accent);font-variant-numeric:tabular-nums}
+.number{font-size:clamp(3rem,11vw,4.8rem);font-weight:800;text-align:center;letter-spacing:.02em;margin:8px 0 14px;color:var(--accent);font-variant-numeric:tabular-nums}
 .progressline{display:flex;justify-content:space-between;gap:12px;color:var(--muted);font-size:.9rem;margin-bottom:7px}
 .track{height:9px;border-radius:20px;background:#e9edf5;overflow:hidden}
 .fill{height:100%;background:var(--accent);width:0;transition:width .2s}
-.feedback{margin-top:14px;padding:12px 14px;border-radius:11px;display:none;line-height:1.55;font-weight:600}
-.feedback.good{display:block;background:#e9f7ef;color:var(--good)}
-.feedback.bad{display:block;background:#fff0ee;color:var(--bad)}
+.feedback{margin-top:14px;padding:13px 15px;border-radius:11px;display:none;line-height:1.55;font-weight:700}
+.feedback.good{display:block;background:#e9f7ef;color:var(--good);border:1.5px solid #a7f3d0}
+.feedback.bad{display:block;background:#fff0ee;color:var(--bad);border:1.5px solid #fecaca}
 .small{font-size:.86rem;color:var(--muted);line-height:1.55}
 .hidden{display:none!important}
 .statrow{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}
@@ -48,50 +252,116 @@ button:disabled{opacity:.45;cursor:not-allowed;transform:none}
 .stat strong{display:block;font-size:1.25rem}
 .stat span{font-size:.8rem;color:var(--muted)}
 
+/* テンキー専用式の表示エリア（入力バー廃止） */
+.formula-display{
+  width:100%;min-height:62px;padding:12px 16px;
+  background:#f8faff;border:2px solid #cdd6ff;border-radius:14px;
+  display:flex;align-items:center;justify-content:center;flex-wrap:wrap;
+  font-size:clamp(1.45rem,5vw,1.9rem);font-weight:800;color:var(--ink);
+  letter-spacing:.03em;font-variant-numeric:tabular-nums;
+  box-shadow:inset 0 2px 5px rgba(38,61,145,.05);
+  user-select:none;margin-bottom:10px
+}
+.formula-display.empty{color:#94a3b8;font-size:1rem;font-weight:600}
+.cursor-blink{display:inline-block;width:2px;height:1.3em;background:var(--accent);margin-left:3px;animation:blink 1s infinite}
+@keyframes blink{0%,49%{opacity:1}50%,100%{opacity:0}}
+
 /* テンキー入力パネル */
-.keypad{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin-top:10px;background:#f5f7fc;padding:10px;border-radius:14px;border:1px solid var(--line)}
-.key{background:#fff;color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:12px 6px;font-size:1.15rem;font-weight:750;box-shadow:0 2px 0 #dfe5f0;user-select:none}
+.keypad{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:8px;background:#f5f7fc;padding:11px;border-radius:16px;border:1px solid var(--line)}
+.key{background:#fff;color:var(--ink);border:1px solid var(--line);border-radius:11px;padding:13px 6px;font-size:1.2rem;font-weight:800;box-shadow:0 2px 0 #dfe5f0;user-select:none}
 .key:hover{background:#f8faff;filter:none}
 .key:active{transform:translateY(2px);box-shadow:none}
 .key.op{background:var(--accent2);color:var(--accent);border-color:#cdd6ff}
 .key.fn{background:#eef1f7;color:#475569;font-size:.95rem}
-.key.submit{background:var(--accent);color:#fff;border-color:var(--accent)}
+.key.prime-btn{background:linear-gradient(135deg,#10b981,#059669);color:#fff;border-color:#059669;font-size:1rem;box-shadow:0 2px 0 #047857}
+.key.submit{background:var(--accent);color:#fff;border-color:var(--accent);font-size:1.05rem;box-shadow:0 2px 0 #263d91}
 
 /* レアリティバッジ・カラー（2^k ごと） */
 .r-tag{font-size:.68rem;font-weight:800;padding:2px 7px;border-radius:6px;display:inline-block;letter-spacing:.02em}
-.r-N   {background:#f1f5f9;color:#475569} /* 2 (2^1) */
-.r-R   {background:#dbeafe;color:#1d4ed8} /* 3 (2^1 < p <= 2^2) */
-.r-R2  {background:#cffafe;color:#0e7490} /* 5..7 (2^2 < p <= 2^3) */
-.r-SR  {background:#dcfce7;color:#15803d} /* 11..13 (2^3 < p <= 2^4) */
-.r-SR2 {background:#fef9c3;color:#a16207} /* 17..31 (2^4 < p <= 2^5) */
-.r-SSR {background:#ffedd5;color:#c2410c} /* 37..61 (2^5 < p <= 2^6) */
-.r-UR  {background:#fae8ff;color:#a21caf} /* 67..127 (2^6 < p <= 2^7) */
-.r-LR  {background:#fee2e2;color:#b91c1c} /* 131..251 (2^7 < p <= 2^8) */
-.r-MR  {background:#ede9fe;color:#5b21b6} /* 257..509 (2^8 < p <= 2^9) */
-.r-GR  {background:linear-gradient(135deg,#fef08a,#f59e0b);color:#451a03} /* 521..997 (2^9 < p <= 2^10) */
+.r-N   {background:#f1f5f9;color:#475569}
+.r-R   {background:#dbeafe;color:#1d4ed8}
+.r-R2  {background:#cffafe;color:#0e7490}
+.r-SR  {background:#dcfce7;color:#15803d}
+.r-SR2 {background:#fef9c3;color:#a16207}
+.r-SSR {background:#ffedd5;color:#c2410c}
+.r-UR  {background:#fae8ff;color:#a21caf}
+.r-LR  {background:#fee2e2;color:#b91c1c}
+.r-MR  {background:#ede9fe;color:#5b21b6}
+.r-GR  {background:linear-gradient(135deg,#fef08a,#f59e0b);color:#451a03}
 
-/* ガチャ画面 */
+/* ガチャ画面・演出 */
 .gacha-box{background:linear-gradient(145deg,#fefce8,#fffbeb);border:2px solid #fde68a;border-radius:16px;padding:20px;text-align:center;margin-bottom:16px}
-.gacha-pt{font-size:1.8rem;font-weight:800;color:var(--gold);margin:4px 0 12px}
+.gacha-pt{font-size:1.85rem;font-weight:800;color:var(--gold);margin:4px 0 12px}
 .gacha-results{display:grid;grid-template-columns:repeat(auto-fill,minmax(135px,1fr));gap:10px;margin-top:16px}
-.pull-card{background:#fff;border:2px solid var(--line);border-radius:14px;padding:12px 8px;text-align:center;animation:popIn .3s ease-out both;position:relative}
+.pull-card{background:#fff;border:2px solid var(--line);border-radius:14px;padding:12px 8px;text-align:center;animation:cardFlipIn .45s cubic-bezier(.17,.89,.32,1.28) both;position:relative;overflow:hidden}
 .pull-card.evolved{border-color:#f59e0b;background:linear-gradient(180deg,#fffbeb,#fff)}
 .pull-card.new{border-color:#425bd5;background:linear-gradient(180deg,#eef2ff,#fff)}
+.pull-card.high-rare{box-shadow:0 0 16px rgba(245,158,11,.45);border-color:#f59e0b}
 .badge{display:inline-block;font-size:.68rem;font-weight:800;padding:2px 7px;border-radius:999px;margin:3px 0}
 .badge.new{background:#dbeafe;color:#1d4ed8}
 .badge.evo{background:#fef3c7;color:#b45309}
 .prime-expr{font-size:1.45rem;font-weight:800;color:var(--ink);margin:4px 0;font-variant-numeric:tabular-nums}
 .prime-expr sup{font-size:.85rem;color:var(--accent)}
-@keyframes popIn{from{opacity:0;transform:scale(.82) translateY(8px)}to{opacity:1;transform:scale(1) translateY(0)}}
+@keyframes cardFlipIn{
+  0%{opacity:0;transform:scale(.4) rotateY(90deg) translateY(15px)}
+  100%{opacity:1;transform:scale(1) rotateY(0deg) translateY(0)}
+}
+
+/* ガチャ召喚オーバーレイ演出 */
+.summon-overlay{
+  position:fixed;inset:0;z-index:9999;
+  background:radial-gradient(circle at center,#1e1b4b 0%,#090d16 100%);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  color:#fff;text-align:center;padding:20px;
+  transition:opacity .3s
+}
+.summon-overlay.hidden{display:none!important}
+.summon-circle{
+  width:150px;height:150px;border-radius:50%;
+  border:4px solid rgba(255,255,255,.3);
+  display:flex;align-items:center;justify-content:center;
+  font-size:3.2rem;font-weight:900;
+  position:relative;
+  animation:spinPulse 1.1s ease-in-out infinite
+}
+.summon-circle::before{
+  content:"";position:absolute;inset:-14px;border-radius:50%;
+  border:3px dashed currentColor;opacity:.7;
+  animation:spinSlow 3s linear infinite
+}
+.summon-glow-normal{color:#60a5fa;box-shadow:0 0 40px #3b82f6,inset 0 0 25px #3b82f6}
+.summon-glow-gold{color:#fbbf24;box-shadow:0 0 65px #f59e0b,inset 0 0 35px #f59e0b}
+.summon-glow-rainbow{
+  color:#fff;
+  box-shadow:0 0 80px #ec4899,0 0 120px #8b5cf6,inset 0 0 40px #f59e0b;
+  background:conic-gradient(from 0deg,#ef4444,#f59e0b,#10b981,#3b82f6,#8b5cf6,#ec4899,#ef4444)
+}
+.summon-text{margin-top:24px;font-size:1.35rem;font-weight:800;letter-spacing:.08em;text-shadow:0 2px 12px rgba(0,0,0,.8)}
+.summon-sub{margin-top:8px;font-size:.9rem;opacity:.8}
+@keyframes spinPulse{
+  0%,100%{transform:scale(.94)}
+  50%{transform:scale(1.08)}
+}
+@keyframes spinSlow{
+  from{transform:rotate(0deg)}
+  to{transform:rotate(360deg)}
+}
+.flash-bang{
+  position:fixed;inset:0;background:#fff;z-index:10000;pointer-events:none;
+  animation:flashFade .55s ease-out forwards
+}
+@keyframes flashFade{from{opacity:.95}to{opacity:0}}
 
 /* レア度一覧テーブル */
-.rate-table{width:100%;border-collapse:collapse;font-size:.82rem;margin-top:10px;text-align:left}
-.rate-table th,.rate-table td{padding:7px 8px;border-bottom:1px solid var(--line)}
-.rate-table th{background:#f8fafc;color:var(--muted);font-weight:700}
+.rate-box{margin-top:14px;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff}
+.rate-toggle{width:100%;background:#f8fafc;color:var(--accent);border-radius:0;text-align:left;padding:12px 14px;font-size:.92rem;display:flex;justify-content:space-between;align-items:center}
+.rate-table{width:100%;border-collapse:collapse;font-size:.82rem;text-align:left}
+.rate-table th,.rate-table td{padding:8px 10px;border-top:1px solid var(--line)}
+.rate-table th{background:#f1f5f9;color:var(--muted);font-weight:700}
 
 /* 図鑑フィルタ・グリッド */
 .dex-controls{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
-.dex-controls select,.dex-controls input{flex:1;min-width:140px;padding:9px 12px;font-size:.9rem}
+.dex-controls select{flex:1;min-width:140px;padding:9px 12px;font-size:.9rem}
 .dex-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(108px,1fr));gap:9px;margin-top:12px;max-height:540px;overflow-y:auto;padding-right:4px}
 .dex-card{border:1.5px solid var(--line);border-radius:13px;padding:10px 6px;text-align:center;background:#fff;transition:.15s}
 .dex-card.locked{background:#f8fafc;opacity:.55;border-style:dashed}
@@ -107,7 +377,7 @@ footer{text-align:center;color:var(--muted);font-size:.8rem;margin-top:18px}
 @media(max-width:520px){
   .tabs{grid-template-columns:repeat(3,1fr)}
   .tab{font-size:.84rem;padding:10px 4px}
-  .key{padding:11px 4px;font-size:1.05rem}
+  .key{padding:12px 4px;font-size:1.08rem}
 }
 </style>
 </head>
@@ -133,9 +403,9 @@ footer{text-align:center;color:var(--muted);font-size:.8rem;margin-top:18px}
 
 <!-- 1. メインモード -->
 <section class="panel" id="mainPanel">
-  <h2>メインモード</h2>
-  <p class="sub">正解すると<strong>その数の約数の個数分</strong>のポイントを獲得できます！</p>
-  <div class="progressline"><span>進行状況</span><strong id="progressText">次は 1</strong></div>
+  <h2>メインモード（2からスタート）</h2>
+  <p class="sub">正解すると<strong>その数の約数の個数分</strong>のポイントを獲得！素数の場合は「素数！」ボタンで即回答できます。</p>
+  <div class="progressline"><span>進行状況</span><strong id="progressText">次は 2</strong></div>
   <div class="track"><div class="fill" id="progressFill"></div></div>
   <div class="statrow">
     <div class="stat"><strong id="completedStat">0</strong><span>完了した数</span></div>
@@ -145,21 +415,22 @@ footer{text-align:center;color:var(--muted);font-size:.8rem;margin-top:18px}
   <details style="margin-bottom:14px">
     <summary class="small" style="cursor:pointer;font-weight:700;color:var(--accent)">▶ 挑戦する数の変更・リセット</summary>
     <div style="margin-top:8px">
-      <label for="startAt">次に挑戦する数（進行状況）</label>
-      <input id="startAt" type="number" min="1" step="1" inputmode="numeric">
+      <label for="startAt">次に挑戦する数（2以上の整数）</label>
+      <input id="startAt" type="number" min="2" step="1" inputmode="numeric">
       <div class="actions">
         <button id="setStart" type="button">進行状況を設定</button>
-        <button class="secondary" id="reset" type="button">最初からやり直す</button>
+        <button class="secondary" id="reset" type="button">2からやり直す</button>
       </div>
     </div>
   </details>
   <hr style="border:0;border-top:1px solid var(--line);margin:16px 0">
-  <div class="small">今回の問題（獲得予定：<strong id="mainRewardPreview">1</strong> pt）</div>
-  <div class="number" id="mainNumber">1</div>
-  <label for="mainAnswer">素因数分解の答え</label>
-  <input id="mainAnswer" type="text" autocomplete="off" placeholder="ボタンまたはキーボードで入力（例：2^2 × 3）">
-  
-  <div class="keypad" data-target="mainAnswer" data-submit="checkMain">
+  <div class="small" style="text-align:center">今回の問題（獲得予定：<strong id="mainRewardPreview">2</strong> pt）</div>
+  <div class="number" id="mainNumber">2</div>
+
+  <!-- テンキー専用式表示（入力バー廃止） -->
+  <div class="formula-display empty" id="mainDisplay">下のボタンで式を入力（素数なら「素数！」）</div>
+
+  <div class="keypad" data-mode="main">
     <button type="button" class="key" data-val="7">7</button>
     <button type="button" class="key" data-val="8">8</button>
     <button type="button" class="key" data-val="9">9</button>
@@ -174,7 +445,8 @@ footer{text-align:center;color:var(--muted);font-size:.8rem;margin-top:18px}
     <button type="button" class="key fn" data-action="backspace">⌫ 1字消す</button>
     <button type="button" class="key" data-val="0">0</button>
     <button type="button" class="key fn" data-action="clear">クリア</button>
-    <button type="button" class="key submit" style="grid-column:span 2" data-action="submit">答え合わせ</button>
+    <button type="button" class="key prime-btn" data-action="prime">素数！</button>
+    <button type="button" class="key submit" data-action="submit">答え合わせ</button>
   </div>
   <div class="feedback" id="mainFeedback" aria-live="polite"></div>
 </section>
@@ -182,14 +454,15 @@ footer{text-align:center;color:var(--muted);font-size:.8rem;margin-top:18px}
 <!-- 2. 修行モード -->
 <section class="panel hidden" id="practicePanel">
   <h2>修行モード</h2>
-  <p class="sub">1から現在進んでいる数までの範囲からランダムに出題。正解すると<strong>約数の個数分</strong>のポイントがもらえます！</p>
-  <div class="progressline"><span>出題範囲</span><strong id="rangeText">1 ～ 1</strong></div>
-  <div class="small" style="text-align:center;margin-top:8px">獲得予定：<strong id="practiceRewardPreview">1</strong> pt</div>
-  <div class="number" id="practiceNumber">1</div>
-  <label for="practiceAnswer">素因数分解の答え</label>
-  <input id="practiceAnswer" type="text" autocomplete="off" placeholder="ボタンまたはキーボードで入力（例：2 × 3 × 5）">
+  <p class="sub">2から現在進んでいる数までの範囲からランダムに出題。正解すると<strong>約数の個数分</strong>のポイントがもらえます！</p>
+  <div class="progressline"><span>出題範囲</span><strong id="rangeText">2 ～ 2</strong></div>
+  <div class="small" style="text-align:center;margin-top:8px">獲得予定：<strong id="practiceRewardPreview">2</strong> pt</div>
+  <div class="number" id="practiceNumber">2</div>
 
-  <div class="keypad" data-target="practiceAnswer" data-submit="checkPractice">
+  <!-- テンキー専用式表示（入力バー廃止） -->
+  <div class="formula-display empty" id="practiceDisplay">下のボタンで式を入力（素数なら「素数！」）</div>
+
+  <div class="keypad" data-mode="practice">
     <button type="button" class="key" data-val="7">7</button>
     <button type="button" class="key" data-val="8">8</button>
     <button type="button" class="key" data-val="9">9</button>
@@ -204,7 +477,8 @@ footer{text-align:center;color:var(--muted);font-size:.8rem;margin-top:18px}
     <button type="button" class="key fn" data-action="backspace">⌫ 1字消す</button>
     <button type="button" class="key" data-val="0">0</button>
     <button type="button" class="key fn" data-action="clear">クリア</button>
-    <button type="button" class="key submit" style="grid-column:span 2" data-action="submit">答え合わせ</button>
+    <button type="button" class="key prime-btn" data-action="prime">素数！</button>
+    <button type="button" class="key submit" data-action="submit">答え合わせ</button>
   </div>
 
   <div class="actions"><button class="secondary" id="nextPractice" type="button" style="width:100%">別の問題へスキップ</button></div>
@@ -233,15 +507,21 @@ footer{text-align:center;color:var(--muted);font-size:.8rem;margin-top:18px}
     <div class="gacha-results" id="gachaResults"></div>
   </div>
 
-  <details>
-    <summary class="small" style="cursor:pointer;font-weight:700;color:var(--accent)">▶ 2の累乗別レア度＆排出確率表を見る</summary>
-    <table class="rate-table">
-      <thead>
-        <tr><th>レア度</th><th>範囲（2の累乗区間）</th><th>素数数</th><th>合計確率</th></tr>
-      </thead>
-      <tbody id="rateTableBody"></tbody>
-    </table>
-  </details>
+  <!-- 排出確率表（クリック開閉式） -->
+  <div class="rate-box">
+    <button type="button" class="rate-toggle" id="toggleRateBtn">
+      <span>📊 2の累乗別レア度＆排出確率表</span>
+      <span id="rateToggleIcon">▼ 閉じる</span>
+    </button>
+    <div id="rateTableWrap">
+      <table class="rate-table">
+        <thead>
+          <tr><th>レア度</th><th>範囲（2の累乗区間）</th><th>素数数</th><th>合計確率</th></tr>
+        </thead>
+        <tbody id="rateTableBody"></tbody>
+      </table>
+    </div>
+  </div>
 </section>
 
 <!-- 4. 素数図鑑 -->
@@ -303,24 +583,31 @@ footer{text-align:center;color:var(--muted);font-size:.8rem;margin-top:18px}
 <footer>進行状況・ポイント・図鑑はこのブラウザに自動保存されます。</footer>
 </main>
 
+<!-- ガチャ演出オーバーレイ -->
+<div class="summon-overlay hidden" id="summonOverlay">
+  <div class="summon-circle" id="summonCircle">★</div>
+  <div class="summon-text" id="summonText">素数を召喚中...</div>
+  <div class="summon-sub" id="summonSub">素因数分解の力が集まっている！</div>
+</div>
+
 <script>
 (() => {
   const $ = id => document.getElementById(id);
-  const KEY = 'primeFactorizationSave_v2';
-  const OLD_KEY = 'primeFactorizationProgress_v1';
+  const KEY = 'primeFactorizationSave_v3';
+  const OLD_KEYS = ['primeFactorizationSave_v2', 'primeFactorizationProgress_v1'];
 
   // 2の累乗区間ごとのレア度定義（2^1=2, 2^2=4, 2^3=8, ..., 2^10=1024）
   const TIERS = [
-    { id: 'N',   cls: 'r-N',   max: 2,    label: '2以下 (≤ 2¹)',          tierWeight: 2600 },
-    { id: 'R',   cls: 'r-R',   max: 4,    label: '2超 ～ 4以下 (≤ 2²)',   tierWeight: 2000 },
-    { id: 'R+',  cls: 'r-R2',  max: 8,    label: '4超 ～ 8以下 (≤ 2³)',   tierWeight: 1600 },
-    { id: 'SR',  cls: 'r-SR',  max: 16,   label: '8超 ～ 16以下 (≤ 2⁴)',  tierWeight: 1200 },
-    { id: 'SR+', cls: 'r-SR2', max: 32,   label: '16超 ～ 32以下 (≤ 2⁵)', tierWeight: 900  },
-    { id: 'SSR', cls: 'r-SSR', max: 64,   label: '32超 ～ 64以下 (≤ 2⁶)', tierWeight: 650  },
-    { id: 'UR',  cls: 'r-UR',  max: 128,  label: '64超 ～ 128以下 (≤ 2⁷)',tierWeight: 450  },
-    { id: 'LR',  cls: 'r-LR',  max: 256,  label: '128超 ～ 256以下 (≤ 2⁸)',tierWeight: 300 },
-    { id: 'MR',  cls: 'r-MR',  max: 512,  label: '256超 ～ 512以下 (≤ 2⁹)',tierWeight: 200 },
-    { id: 'GR',  cls: 'r-GR',  max: 1024, label: '512超 ～ 1000 (≤ 2¹⁰)', tierWeight: 100 }
+    { id: 'N',   rank: 1, cls: 'r-N',   max: 2,    label: '2以下 (≤ 2¹)',           tierWeight: 2600 },
+    { id: 'R',   rank: 2, cls: 'r-R',   max: 4,    label: '2超 ～ 4以下 (≤ 2²)',    tierWeight: 2000 },
+    { id: 'R+',  rank: 3, cls: 'r-R2',  max: 8,    label: '4超 ～ 8以下 (≤ 2³)',    tierWeight: 1600 },
+    { id: 'SR',  rank: 4, cls: 'r-SR',  max: 16,   label: '8超 ～ 16以下 (≤ 2⁴)',   tierWeight: 1200 },
+    { id: 'SR+', rank: 5, cls: 'r-SR2', max: 32,   label: '16超 ～ 32以下 (≤ 2⁵)',  tierWeight: 900  },
+    { id: 'SSR', rank: 6, cls: 'r-SSR', max: 64,   label: '32超 ～ 64以下 (≤ 2⁶)',  tierWeight: 650  },
+    { id: 'UR',  rank: 7, cls: 'r-UR',  max: 128,  label: '64超 ～ 128以下 (≤ 2⁷)', tierWeight: 450  },
+    { id: 'LR',  rank: 8, cls: 'r-LR',  max: 256,  label: '128超 ～ 256以下 (≤ 2⁸)',tierWeight: 300  },
+    { id: 'MR',  rank: 9, cls: 'r-MR',  max: 512,  label: '256超 ～ 512以下 (≤ 2⁹)',tierWeight: 200  },
+    { id: 'GR',  rank:10, cls: 'r-GR',  max: 1024, label: '512超 ～ 1000 (≤ 2¹⁰)',  tierWeight: 100  }
   ];
 
   function getTier(p) {
@@ -330,7 +617,6 @@ footer{text-align:center;color:var(--muted);font-size:.8rem;margin-top:18px}
     return TIERS[TIERS.length - 1];
   }
 
-  // 1000以下の全素数を生成（168個）し、各レア度帯ごとの重みを割り振る
   function buildPrimesUpTo1000() {
     const isPrime = new Array(1001).fill(true);
     isPrime[0] = isPrime[1] = false;
@@ -342,11 +628,9 @@ footer{text-align:center;color:var(--muted);font-size:.8rem;margin-top:18px}
     const list = [];
     for (let p = 2; p <= 1000; p++) {
       if (isPrime[p]) {
-        const tier = getTier(p);
-        list.push({ p, tier });
+        list.push({ p, tier: getTier(p) });
       }
     }
-    // 各ティア内の素数個数でティアの重みを分配（同ティア内でも小さい素数をわずかに出やすく調整）
     const byTier = {};
     list.forEach(item => {
       byTier[item.tier.id] = byTier[item.tier.id] || [];
@@ -356,7 +640,6 @@ footer{text-align:center;color:var(--muted);font-size:.8rem;margin-top:18px}
       const group = byTier[item.tier.id];
       const idx = group.indexOf(item);
       const n = group.length;
-      // グループ内の重み合計が tier.tierWeight になるように傾斜配分
       const factor = n === 1 ? 1 : (1.25 - 0.5 * (idx / (n - 1)));
       item.w = (item.tier.tierWeight / n) * factor;
     });
@@ -367,9 +650,9 @@ footer{text-align:center;color:var(--muted);font-size:.8rem;margin-top:18px}
   const PRIME_MAP = Object.fromEntries(PRIMES.map(x => [x.p, x]));
   const TOTAL_WEIGHT = PRIMES.reduce((s, x) => s + x.w, 0);
 
-  // 排出率テーブルの初期描画
   function renderRateTable() {
     const tbody = $('rateTableBody');
+    if (!tbody) return;
     tbody.innerHTML = '';
     TIERS.forEach(t => {
       const count = PRIMES.filter(x => x.tier.id === t.id).length;
@@ -385,33 +668,49 @@ footer{text-align:center;color:var(--muted);font-size:.8rem;margin-top:18px}
     });
   }
 
+  // 排出率表の開閉ボタン
+  $('toggleRateBtn').addEventListener('click', () => {
+    const wrap = $('rateTableWrap');
+    const isHidden = wrap.classList.toggle('hidden');
+    $('rateToggleIcon').textContent = isHidden ? '▶ 開く' : '▼ 閉じる';
+  });
+
+  // 状態管理（スタートは2から）
   let state = {
-    next: 1,
+    next: 2,
     points: 0,
     dex: {},
     totalPulls: 0
   };
-  let practiceNumber = 1, practiceCorrect = 0, practiceTried = 0;
+  let mainInputStr = '';
+  let practiceInputStr = '';
+  let practiceNumber = 2, practiceCorrect = 0, practiceTried = 0;
 
   function loadState() {
     try {
       const raw = localStorage.getItem(KEY);
       if (raw) {
         const parsed = JSON.parse(raw);
-        if (parsed && Number.isSafeInteger(parsed.next) && parsed.next >= 1) {
-          state.next = parsed.next;
+        if (parsed && Number.isSafeInteger(parsed.next)) {
+          state.next = Math.max(2, parsed.next);
           state.points = Number.isSafeInteger(parsed.points) && parsed.points >= 0 ? parsed.points : 0;
           state.dex = (parsed.dex && typeof parsed.dex === 'object') ? parsed.dex : {};
           state.totalPulls = Number.isSafeInteger(parsed.totalPulls) && parsed.totalPulls >= 0 ? parsed.totalPulls : 0;
           return;
         }
       }
-      const oldRaw = localStorage.getItem(OLD_KEY);
-      if (oldRaw) {
-        const oldParsed = JSON.parse(oldRaw);
-        if (oldParsed && Number.isSafeInteger(oldParsed.next) && oldParsed.next >= 1) {
-          state.next = oldParsed.next;
-          saveState();
+      for (const oldKey of OLD_KEYS) {
+        const oldRaw = localStorage.getItem(oldKey);
+        if (oldRaw) {
+          const oldParsed = JSON.parse(oldRaw);
+          if (oldParsed && Number.isSafeInteger(oldParsed.next)) {
+            state.next = Math.max(2, oldParsed.next);
+            state.points = Number.isSafeInteger(oldParsed.points) && oldParsed.points >= 0 ? oldParsed.points : 0;
+            state.dex = (oldParsed.dex && typeof oldParsed.dex === 'object') ? oldParsed.dex : {};
+            state.totalPulls = Number.isSafeInteger(oldParsed.totalPulls) && oldParsed.totalPulls >= 0 ? oldParsed.totalPulls : 0;
+            saveState();
+            return;
+          }
         }
       }
     } catch (e) {}
@@ -424,7 +723,7 @@ footer{text-align:center;color:var(--muted);font-size:.8rem;margin-top:18px}
   }
 
   function factors(n) {
-    if (n === 1) return [];
+    if (n <= 1) return [];
     const out = [];
     let x = n;
     for (let p = 2; p * p <= x; p += (p === 2 ? 1 : 2)) {
@@ -437,8 +736,13 @@ footer{text-align:center;color:var(--muted);font-size:.8rem;margin-top:18px}
     return out;
   }
 
+  function isPrimeNumber(n) {
+    if (n < 2) return false;
+    return factors(n).length === 1;
+  }
+
   function countDivisors(n) {
-    if (n === 1) return 1;
+    if (n <= 1) return 1;
     const fs = factors(n);
     const counts = {};
     fs.forEach(p => counts[p] = (counts[p] || 0) + 1);
@@ -461,16 +765,18 @@ footer{text-align:center;color:var(--muted);font-size:.8rem;margin-top:18px}
     return out.length ? out : null;
   }
 
+  // 入力されたすべての数が素数であり、かつ元の数の素因数と一致するかを厳密に判定
   function sameFactors(a, b) {
     if (!a || a.length !== b.length) return false;
-    a.sort((x, y) => x - y);
-    b.sort((x, y) => x - y);
-    return a.every((v, i) => v === b[i]);
+    const sa = [...a].sort((x, y) => x - y);
+    const sb = [...b].sort((x, y) => x - y);
+    return sa.every((v, i) => v === sb[i]);
   }
 
   function formatFactors(n) {
     const fs = factors(n);
-    if (!fs.length) return '1（素因数を持ちません）';
+    if (!fs.length) return '1';
+    if (fs.length === 1) return `${n}（素数）`;
     const counts = {};
     fs.forEach(x => counts[x] = (counts[x] || 0) + 1);
     return Object.entries(counts).map(([p, c]) => c === 1 ? p : `${p}^${c}`).join(' × ');
@@ -481,45 +787,173 @@ footer{text-align:center;color:var(--muted);font-size:.8rem;margin-top:18px}
     el.textContent = msg;
   }
 
-  // テンキー動作
+  // テンキー表示の更新
+  function updateDisplays() {
+    const mDisp = $('mainDisplay');
+    if (!mainInputStr) {
+      mDisp.className = 'formula-display empty';
+      mDisp.innerHTML = '下のボタンで式を入力（素数なら「素数！」）';
+    } else {
+      mDisp.className = 'formula-display';
+      mDisp.innerHTML = escapeHtml(mainInputStr) + '<span class="cursor-blink"></span>';
+    }
+
+    const pDisp = $('practiceDisplay');
+    if (!practiceInputStr) {
+      pDisp.className = 'formula-display empty';
+      pDisp.innerHTML = '下のボタンで式を入力（素数なら「素数！」）';
+    } else {
+      pDisp.className = 'formula-display';
+      pDisp.innerHTML = escapeHtml(practiceInputStr) + '<span class="cursor-blink"></span>';
+    }
+  }
+
+  function escapeHtml(str) {
+    return str.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  }
+
+  // テンキーボタン操作（入力バーなし・テンキー専用）
   document.querySelectorAll('.keypad').forEach(pad => {
-    const targetInput = $(pad.dataset.target);
-    const submitBtn = $(pad.dataset.submit);
+    const mode = pad.dataset.mode;
     pad.addEventListener('click', e => {
       const btn = e.target.closest('button');
       if (!btn) return;
       const val = btn.dataset.val;
       const action = btn.dataset.action;
 
+      let str = mode === 'main' ? mainInputStr : practiceInputStr;
+
       if (val !== undefined) {
-        const start = targetInput.selectionStart ?? targetInput.value.length;
-        const end = targetInput.selectionEnd ?? targetInput.value.length;
-        const cur = targetInput.value;
-        targetInput.value = cur.slice(0, start) + val + cur.slice(end);
-        const nextPos = start + val.length;
-        targetInput.focus();
-        targetInput.setSelectionRange(nextPos, nextPos);
+        // 連続した「 × 」や「^」の誤入力を軽くガード
+        if (val === ' × ' && (str === '' || str.endsWith(' × ') || str.endsWith('^'))) return;
+        if (val === '^' && (str === '' || str.endsWith(' × ') || str.endsWith('^'))) return;
+        str += val;
       } else if (action === 'backspace') {
-        const start = targetInput.selectionStart ?? targetInput.value.length;
-        const end = targetInput.selectionEnd ?? targetInput.value.length;
-        const cur = targetInput.value;
-        if (start !== end) {
-          targetInput.value = cur.slice(0, start) + cur.slice(end);
-          targetInput.setSelectionRange(start, start);
-        } else if (start > 0) {
-          const delLen = cur.slice(0, start).endsWith(' × ') ? 3 : 1;
-          targetInput.value = cur.slice(0, start - delLen) + cur.slice(start);
-          targetInput.setSelectionRange(start - delLen, start - delLen);
+        if (str.endsWith(' × ')) {
+          str = str.slice(0, -3);
+        } else {
+          str = str.slice(0, -1);
         }
-        targetInput.focus();
       } else if (action === 'clear') {
-        targetInput.value = '';
-        targetInput.focus();
+        str = '';
+      } else if (action === 'prime') {
+        // 「素数！」ボタン押下時
+        if (mode === 'main') {
+          checkAnswerMain(true);
+        } else {
+          checkAnswerPractice(true);
+        }
+        return;
       } else if (action === 'submit') {
-        submitBtn.click();
+        if (mode === 'main') {
+          checkAnswerMain(false);
+        } else {
+          checkAnswerPractice(false);
+        }
+        return;
       }
+
+      if (mode === 'main') mainInputStr = str;
+      else practiceInputStr = str;
+      updateDisplays();
     });
   });
+
+  // メインモードの答え合わせ
+  function checkAnswerMain(asPrimeButton) {
+    const target = state.next;
+    const expected = factors(target);
+
+    if (asPrimeButton) {
+      if (isPrimeNumber(target)) {
+        const earned = countDivisors(target);
+        state.points += earned;
+        state.next++;
+        mainInputStr = '';
+        saveState();
+        render();
+        updateDisplays();
+        feedback($('mainFeedback'), true, `🎉 大正解！ ${target} は素数です！（約数 ${earned} 個分：+${earned} pt 獲得）次は ${state.next} です。`);
+      } else {
+        feedback($('mainFeedback'), false, `❌ 不正解！ ${target} は素数ではありません（合成数です）。素数の積に分解してください。`);
+      }
+      return;
+    }
+
+    if (!mainInputStr.trim()) {
+      feedback($('mainFeedback'), false, 'ボタンで式を入力するか、素数だと思う場合は「素数！」を押してください。');
+      return;
+    }
+
+    const answer = parseAnswer(mainInputStr);
+    if (!answer) {
+      feedback($('mainFeedback'), false, '❌ 式の形が正しくありません（例：2^2 × 3 のように入力してください）。');
+      return;
+    }
+
+    if (sameFactors(answer, expected)) {
+      const earned = countDivisors(target);
+      state.points += earned;
+      state.next++;
+      mainInputStr = '';
+      saveState();
+      render();
+      updateDisplays();
+      feedback($('mainFeedback'), true, `🎉 正解！ ${target} = ${formatFactors(target)}（約数 ${earned} 個分：+${earned} pt 獲得！）次は ${state.next} です。`);
+    } else {
+      feedback($('mainFeedback'), false, `❌ 不正解です。入力された式（${mainInputStr}）では ${target} の素因数分解になりません。`);
+    }
+  }
+
+  // 修行モードの答え合わせ
+  function checkAnswerPractice(asPrimeButton) {
+    const target = practiceNumber;
+    const expected = factors(target);
+    practiceTried++;
+    $('practiceTried').textContent = practiceTried;
+
+    if (asPrimeButton) {
+      if (isPrimeNumber(target)) {
+        practiceCorrect++;
+        $('practiceCorrect').textContent = practiceCorrect;
+        const earned = countDivisors(target);
+        state.points += earned;
+        saveState();
+        render();
+        feedback($('practiceFeedback'), true, `🎉 大正解！ ${target} は素数です！（+${earned} pt 獲得）次の問題へ進みます...`);
+        setTimeout(newPractice, 950);
+      } else {
+        feedback($('practiceFeedback'), false, `❌ 不正解！ ${target} は素数ではありません。正しい分解は ${formatFactors(target)} です。`);
+      }
+      return;
+    }
+
+    if (!practiceInputStr.trim()) {
+      practiceTried--;
+      $('practiceTried').textContent = practiceTried;
+      feedback($('practiceFeedback'), false, 'ボタンで式を入力するか、素数だと思う場合は「素数！」を押してください。');
+      return;
+    }
+
+    const answer = parseAnswer(practiceInputStr);
+    if (!answer) {
+      feedback($('practiceFeedback'), false, '❌ 式の形が正しくありません（例：2 × 3 × 5）。');
+      return;
+    }
+
+    if (sameFactors(answer, expected)) {
+      practiceCorrect++;
+      $('practiceCorrect').textContent = practiceCorrect;
+      const earned = countDivisors(target);
+      state.points += earned;
+      saveState();
+      render();
+      feedback($('practiceFeedback'), true, `🎉 正解！ ${target} = ${formatFactors(target)}（+${earned} pt 獲得！）次の問題へ進みます...`);
+      setTimeout(newPractice, 950);
+    } else {
+      feedback($('practiceFeedback'), false, `❌ 不正解です。正しい分解は ${formatFactors(target)} です。`);
+    }
+  }
 
   // タブ切り替え
   document.querySelectorAll('.tab').forEach(tab => {
@@ -530,8 +964,8 @@ footer{text-align:center;color:var(--muted);font-size:.8rem;margin-top:18px}
         $(m + 'Panel').classList.toggle('hidden', m !== mode);
       });
       if (mode === 'practice') {
-        $('rangeText').textContent = `1 ～ ${state.next}`;
-        if (!practiceNumber) newPractice();
+        $('rangeText').textContent = `2 ～ ${state.next}`;
+        newPractice();
       } else if (mode === 'dex') {
         renderDex();
       } else if (mode === 'save') {
@@ -541,17 +975,18 @@ footer{text-align:center;color:var(--muted);font-size:.8rem;margin-top:18px}
   });
 
   function newPractice() {
-    const max = state.next;
-    practiceNumber = max <= 1 ? 1 : Math.floor(Math.random() * max) + 1;
+    const max = Math.max(2, state.next);
+    practiceNumber = Math.floor(Math.random() * (max - 1)) + 2; // 2 ～ max
+    practiceInputStr = '';
+    updateDisplays();
     $('practiceNumber').textContent = practiceNumber;
     $('practiceRewardPreview').textContent = countDivisors(practiceNumber);
-    $('practiceAnswer').value = '';
     $('practiceFeedback').className = 'feedback';
     $('practiceFeedback').textContent = '';
-    $('rangeText').textContent = `1 ～ ${max}`;
+    $('rangeText').textContent = `2 ～ ${max}`;
   }
 
-  // ガチャ抽選
+  // ガチャ抽選＆盛り上がり演出
   function drawOnePrime() {
     let r = Math.random() * TOTAL_WEIGHT;
     for (const item of PRIMES) {
@@ -561,22 +996,81 @@ footer{text-align:center;color:var(--muted);font-size:.8rem;margin-top:18px}
     return 2;
   }
 
+  let isSummoning = false;
+
   function executeGacha(times, cost) {
-    if (state.points < cost) return;
+    if (state.points < cost || isSummoning) return;
+    isSummoning = true;
     state.points -= cost;
     state.totalPulls += times;
 
     const results = [];
+    let maxRank = 1;
     for (let i = 0; i < times; i++) {
       const p = drawOnePrime();
       const prevCount = state.dex[p] || 0;
       const newCount = prevCount + 1;
       state.dex[p] = newCount;
-      results.push({ p, prevCount, newCount, tier: PRIME_MAP[p].tier });
+      const tier = PRIME_MAP[p].tier;
+      if (tier.rank > maxRank) maxRank = tier.rank;
+      results.push({ p, prevCount, newCount, tier });
     }
     saveState();
     render();
-    renderGachaResults(results);
+
+    // 召喚演出スタート
+    playSummonAnimation(times, maxRank, () => {
+      isSummoning = false;
+      renderGachaResults(results);
+    });
+  }
+
+  function playSummonAnimation(times, maxRank, onComplete) {
+    const overlay = $('summonOverlay');
+    const circle = $('summonCircle');
+    const text = $('summonText');
+    const sub = $('summonSub');
+
+    overlay.classList.remove('hidden');
+    circle.className = 'summon-circle summon-glow-normal';
+    circle.textContent = times === 10 ? '×10' : '？';
+    text.textContent = '素数を召喚中...';
+    sub.textContent = '素因数分解のエネルギーを収束しています...';
+
+    // 段階的な盛り上がり演出
+    setTimeout(() => {
+      if (maxRank >= 6) {
+        // SSR以上確定で金色に昇格！
+        circle.className = 'summon-circle summon-glow-gold';
+        circle.textContent = '★';
+        text.textContent = '高レア反応あり！！';
+        sub.textContent = '強大な素数の気配がする...！';
+      } else if (maxRank >= 4) {
+        circle.textContent = '✦';
+        text.textContent = '魔方陣が輝きだした！';
+      }
+    }, 450);
+
+    setTimeout(() => {
+      if (maxRank >= 8) {
+        // LR以上（131以上）で虹色昇格演出！
+        circle.className = 'summon-circle summon-glow-rainbow';
+        circle.textContent = '👑';
+        text.textContent = '超激レア素数 降臨確定！！';
+        sub.textContent = '奇跡の素数が現れる！！';
+      }
+    }, 950);
+
+    setTimeout(() => {
+      // フラッシュ演出とともに結果表示へ
+      const flash = document.createElement('div');
+      flash.className = 'flash-bang';
+      document.body.appendChild(flash);
+      setTimeout(() => flash.remove(), 600);
+
+      overlay.classList.add('hidden');
+      onComplete();
+    }, maxRank >= 6 ? 1500 : 1100);
   }
 
   function renderGachaResults(results) {
@@ -588,8 +1082,9 @@ footer{text-align:center;color:var(--muted);font-size:.8rem;margin-top:18px}
     results.forEach((res, idx) => {
       const card = document.createElement('div');
       const isNew = res.prevCount === 0;
-      card.className = 'pull-card ' + (isNew ? 'new' : 'evolved');
-      card.style.animationDelay = `${idx * 0.05}s`;
+      const isHigh = res.tier.rank >= 6;
+      card.className = 'pull-card ' + (isNew ? 'new' : 'evolved') + (isHigh ? ' high-rare' : '');
+      card.style.animationDelay = `${idx * 0.07}s`;
 
       const badgeHtml = isNew
         ? `<span class="badge new">NEW! 初獲得</span>`
@@ -607,6 +1102,7 @@ footer{text-align:center;color:var(--muted);font-size:.8rem;margin-top:18px}
       `;
       grid.appendChild(card);
     });
+    area.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
   }
 
   // 図鑑の描画
@@ -714,7 +1210,7 @@ footer{text-align:center;color:var(--muted);font-size:.8rem;margin-top:18px}
     if ((hash >>> 0).toString(36) !== parsed.c) throw new Error('セーブコードの検証に失敗しました');
 
     const d = parsed.d;
-    if (!Number.isSafeInteger(d.next) || d.next < 1) throw new Error('進行状況データが不正です');
+    if (!Number.isSafeInteger(d.next) || d.next < 2) throw new Error('進行状況データが不正です');
     if (!Number.isSafeInteger(d.points) || d.points < 0) throw new Error('ポイントデータが不正です');
     if (typeof d.dex !== 'object' || d.dex === null) throw new Error('図鑑データが不正です');
     return {
@@ -743,81 +1239,40 @@ footer{text-align:center;color:var(--muted);font-size:.8rem;margin-top:18px}
     $('mainRewardPreview').textContent = countDivisors(state.next);
     $('startAt').value = state.next;
     $('progressText').textContent = `次は ${state.next}`;
-    $('completedStat').textContent = state.next - 1;
-    $('recordStat').textContent = state.next > 1 ? `${state.next - 1} まで` : '未到達';
-    $('progressFill').style.width = state.next === 1 ? '0%' : `${Math.min(100, 100 * (state.next - 1) / Math.max(100, state.next - 1))}%`;
-    $('rangeText').textContent = `1 ～ ${state.next}`;
+    $('completedStat').textContent = Math.max(0, state.next - 2);
+    $('recordStat').textContent = state.next > 2 ? `${state.next - 1} まで` : '未到達';
+    $('progressFill').style.width = state.next <= 2 ? '0%' : `${Math.min(100, 100 * (state.next - 2) / Math.max(100, state.next - 2))}%`;
+    $('rangeText').textContent = `2 ～ ${state.next}`;
     updateExportCode();
   }
 
   $('setStart').addEventListener('click', () => {
     const v = Number($('startAt').value);
-    if (!Number.isSafeInteger(v) || v < 1) {
-      feedback($('mainFeedback'), false, '1以上の整数を入力してください。');
+    if (!Number.isSafeInteger(v) || v < 2) {
+      feedback($('mainFeedback'), false, '2以上の整数を入力してください。');
       return;
     }
     state.next = v;
+    mainInputStr = '';
     saveState();
     render();
+    updateDisplays();
     $('mainFeedback').className = 'feedback';
     $('mainFeedback').textContent = '';
   });
 
   $('reset').addEventListener('click', () => {
-    if (!confirm('進行状況を1に戻しますか？（ポイントと図鑑は保持されます）')) return;
-    state.next = 1;
+    if (!confirm('進行状況を2に戻しますか？（ポイントと図鑑は保持されます）')) return;
+    state.next = 2;
+    mainInputStr = '';
     saveState();
     render();
-    $('mainAnswer').value = '';
+    updateDisplays();
     $('mainFeedback').className = 'feedback';
     $('mainFeedback').textContent = '';
   });
 
-  $('checkMain').addEventListener('click', () => {
-    const rawVal = $('mainAnswer').value.trim();
-    const answer = parseAnswer(rawVal);
-    const expected = factors(state.next);
-    const isOneCorrect = state.next === 1 && rawVal === '1';
-
-    if (isOneCorrect || sameFactors(answer, expected)) {
-      const solved = state.next;
-      const earned = countDivisors(solved);
-      state.points += earned;
-      state.next++;
-      saveState();
-      render();
-      feedback($('mainFeedback'), true, `🎉 ${solved}：正解！約数 ${earned} 個分のポイント（+${earned} pt）を獲得！次は ${state.next} です。`);
-      $('mainAnswer').value = '';
-    } else {
-      feedback($('mainFeedback'), false, answer ? '不正解です。素数だけを使い、積が元の数になるか確認してください。' : '入力形式を確認してください。例：2 × 2 × 3、または 2^2 × 3');
-    }
-  });
-
-  $('checkPractice').addEventListener('click', () => {
-    const rawVal = $('practiceAnswer').value.trim();
-    const answer = parseAnswer(rawVal);
-    const expected = factors(practiceNumber);
-    practiceTried++;
-    $('practiceTried').textContent = practiceTried;
-
-    if ((practiceNumber === 1 && rawVal === '1') || sameFactors(answer, expected)) {
-      practiceCorrect++;
-      $('practiceCorrect').textContent = practiceCorrect;
-      const earned = countDivisors(practiceNumber);
-      state.points += earned;
-      saveState();
-      render();
-      feedback($('practiceFeedback'), true, `🎉 ${practiceNumber}：正解！${formatFactors(practiceNumber)}（約数 ${earned} 個分：+${earned} pt 獲得！）`);
-      setTimeout(newPractice, 900);
-    } else {
-      feedback($('practiceFeedback'), false, `不正解です。正しい分解は ${formatFactors(practiceNumber)} です。`);
-    }
-  });
-
   $('nextPractice').addEventListener('click', newPractice);
-  $('mainAnswer').addEventListener('keydown', e => { if (e.key === 'Enter') $('checkMain').click(); });
-  $('practiceAnswer').addEventListener('keydown', e => { if (e.key === 'Enter') $('checkPractice').click(); });
-
   $('pull1Btn').addEventListener('click', () => executeGacha(1, 10));
   $('pull10Btn').addEventListener('click', () => executeGacha(10, 90));
 
@@ -842,9 +1297,11 @@ footer{text-align:center;color:var(--muted);font-size:.8rem;margin-top:18px}
       const restored = decodeSaveCode($('importCode').value);
       if (!confirm(`セーブコードを読み込みますか？\n・進行状況: 次は ${restored.next}\n・所持ポイント: ${restored.points} pt\n・発見した素数: ${Object.keys(restored.dex).length} 種類`)) return;
       state = restored;
+      mainInputStr = '';
       saveState();
       render();
       renderDex();
+      updateDisplays();
       $('importCode').value = '';
       feedback($('importFeedback'), true, '✅ セーブコードの読み込みが完了しました！データを復元しました。');
     } catch (e) {
@@ -855,8 +1312,11 @@ footer{text-align:center;color:var(--muted);font-size:.8rem;margin-top:18px}
   renderRateTable();
   loadState();
   render();
+  updateDisplays();
   newPractice();
 })();
 </script>
 </body>
 </html>
+prime_factorization_gacha_v3.html
+「prime_factorization_gacha_v3.html」を表示しています。
